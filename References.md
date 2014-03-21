@@ -1,5 +1,6 @@
-
 ### Linux Kernel
+
+[Kernel Newbbiews](http://kernelnewbies.org/):Documentation for beginners, a good starting point.
 
 [LinuxTV](http://linuxtv.org): media driver Linux Kernel Subsystems, which consists of devices for webcams, analog TV, digital TV and remote controllers
 
