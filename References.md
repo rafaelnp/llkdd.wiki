@@ -6,6 +6,8 @@
 
 [Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
 
+[Linux Magazine Sreekrishnan Venkateswaran Archive](http://www.linux-mag.com/author/83/)
+
 
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
