@@ -14,7 +14,13 @@
 
 [Writing device drivers in Linux: A brief tutorial](http://www.freesoftwaremagazine.com/articles/drivers_linux)
 
+[Linux device drivers series](http://www.linuxforu.com/tag/linux-device-drivers-series/)
+
 ### Git
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
  
+
+### Books
+
+
