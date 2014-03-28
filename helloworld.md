@@ -45,3 +45,5 @@ module_exit(hello_exit);
 ```
 
 And their corresponding declaration and implementation can be found at `include/linux/module.h` and `kernel/module.c`.
+
+After compiling the driver, you execute `sudo insmod helloworld.ko` and you shall see at the syslog the `hello, world` message. To unload the driver from memory execute `sudo rmmod helloworld.ko` and you shall see the message `Goodbye, cruel world`.
