@@ -2,7 +2,7 @@ Welcome to the LLKDD wiki!
 
 Right bellow one can find documentation about the device drivers written in this repository.
 
-## 1 [[helloworld|hellowrold]]
+## 1 [[helloworld|helloworld]]
 ## 2 [[one|one]]
 ## 3 [[Keyboard logger|kbdlogger]]
 
