@@ -35,7 +35,7 @@ As we can see we use the `printk` function to print the `hello,  world` message.
 
 
 
-This funcion can be found in the file `include/linux/printk.h` and `kernel/printk.c`. 
+The `printk` funcion can be found in the file `include/linux/printk.h` and `kernel/printk.c`. 
 
 And in order to tell the Kernel the device driver's entry and exit point, we use the following macros:
 
