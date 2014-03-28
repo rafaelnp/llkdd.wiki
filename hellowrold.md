@@ -20,7 +20,22 @@ static void hello_exit(void)
 }
 ```
 
-As we can see we use the `printk` function to print the `hello,  world` message. This funcion can be found in the file `include/linux/printk.h` and `kernel/printk.c`.
+As we can see we use the `printk` function to print the `hello,  world` message. The argument `KERN_ALERT` is used to inform how important the message to be printed is. The table bellow list alls values:
+
+| Name         |   Value  |   Description                     |
+|:------------:|:--------:|:---------------------------------:|
+| KERN_EMERG   |   0      | system is unusable                |
+| KERN_ALERT   |   1      | action must be taken immediately  |
+| KERN_CRIT    |   2      | critical conditions               |
+| KERN_ERR     |   3      | error conditions                  |
+| KERN_WARNING |   4      | warning conditions                |
+| KERN_NOTICE  |   5      | normal but significant condition  |
+| KERN_INFO    |   6      | informational                     |
+| KERN_DEBUG   |   7      | debug-level messages              |
+
+
+
+This funcion can be found in the file `include/linux/printk.h` and `kernel/printk.c`. 
 
 And in order to tell the Kernel the device driver's entry and exit point, we use the following macros:
 
