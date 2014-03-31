@@ -1,6 +1,7 @@
 Welcome to the LLKDD wiki!
 
-### 1 Right bellow one can find documentation about the device drivers written in this repository.
+### 1 Device Drivers
+Right bellow one can find documentation about the device drivers written in this repository.
 
 #### 1.1 [[helloworld|helloworld]]
 #### 1.2 [[one|one]]
