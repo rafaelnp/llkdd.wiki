@@ -1,6 +1,9 @@
+**This document is a draft.**
+
+
 ### 1 Atomic Integet Operations
 
-The `atomic_t` type is defined in `inlcude/linux/types.h`
+As the name says, it provides instructions the execute atomically over integers, in other words, without any interruption. The `atomic_t` type is defined in `inlcude/linux/types.h`
 
 The table bellow lists the Atomic Integer Methods:
 
