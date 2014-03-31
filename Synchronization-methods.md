@@ -1,4 +1,25 @@
 ### 1 Atomic Integet Operations
 
 The `atomic_t` type is defined in `inlcude/linux/types.h`
+
+The table bellow lists the Atomic Integer Methods:
+
+| Atomic Integer Operation                    | Description            |
+|---------------------------------------------| -----------------------|
+| ATOMIC_INIT(int i)                          | At declaration, initialize to i.        
+| int atomic_read(atomic_t *v)                | Atomically read the integer value of v. 
+| void atomic_set(atomic_t *v, int i)         | Atomically set v equal to i.            
+| void atomic_add(int i, atomic_t *v)         | Atomically add i to v.                  
+| void atomic_sub(int i, atomic_t *v)         | Atomically subtract i from v.           
+| void atomic_inc(atomic_t *v)                | Atomically add one to v.
+| void atomic_dec(atomic_t *v)                | Atomically subtract one from v.
+| int atomic_sub_and_test(int i, atomic_t *v) | Atomically subtract i from v and return true if the result is zero; otherwise false.
+| int atomic_add_negative(int i, atomic_t *v) | Atomically add i to v and return true if the result is negative; otherwise false.
+| int atomic_add_return(int i, atomic_t *v)   | Atomically add i to v and return the result.
+| int atomic_sub_return(int i, atomic_t *v)   | Atomically subtract i from v and return the result.
+| int atomic_inc_return(int i, atomic_t *v)   | Atomically increment v by one and return the result.
+| int atomic_dec_return(int i, atomic_t *v)   | Atomically decrement v by one and return the result.
+| int atomic_dec_and_test(atomic_t *v)        | Atomically decrement v by one and return true if zero; false otherwise.
+| int atomic_inc_and_test(atomic_t *v)        | Atomically increment v by one and return true if the result is zero; false otherwise.
+
 ### 2 Mutexes
