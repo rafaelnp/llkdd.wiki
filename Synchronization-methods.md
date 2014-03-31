@@ -22,4 +22,6 @@ The table bellow lists the Atomic Integer Methods:
 | int atomic_dec_and_test(atomic_t *v)        | Atomically decrement v by one and return true if zero; false otherwise.
 | int atomic_inc_and_test(atomic_t *v)        | Atomically increment v by one and return true if the result is zero; false otherwise.
 
+Theses methos are define in `include/asm-generic/atomic.h` for 32 bit integers. In `include/asm-generic/atomic64.h` one can find a 64 bit generic implementation, that can be used in 32 bit processors as well.
+
 ### 2 Mutexes
