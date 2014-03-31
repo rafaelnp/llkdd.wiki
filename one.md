@@ -1,4 +1,4 @@
-The "one" device driver performs the same job as `/dev/zero`, just with one difference: one gets 1's instead of 0's. This driver implementation is very simple, it does not cover concurrent access and other necessary technices to write a robust/reliable device driver.
+The "one" device driver (/dev/one) performs the same job as `/dev/zero`, just with one difference: one gets 1's instead of 0's. This driver implementation is very simple, it does not cover concurrent access and other necessary technices to write a robust/reliable device driver.
 
 ```c
 #include <linux/init.h>
