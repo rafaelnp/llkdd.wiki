@@ -27,4 +27,10 @@ The table bellow lists the Atomic Integer Methods:
 
 Theses methos are define in `include/asm-generic/atomic.h` for 32 bit integers. In `include/asm-generic/atomic64.h` one can find a 64 bit generic implementation, that can be used in 32 bit processors as well.
 
+### 1.1 Atomic Bitwise Operations
+
 ### 2 Mutexes
+
+### 3 Semaphores
+
+### 4 Spin Locks
