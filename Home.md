@@ -1,5 +1,7 @@
 Welcome to the LLKDD wiki!
 
+For further information on Linux device drivers/Kernel programming, Hardware, C, git see also the [[References|References]] page.
+
 ### 1 Device Drivers
 Right bellow one can find documentation about the device drivers written in this repository.
 
@@ -8,6 +10,5 @@ Right bellow one can find documentation about the device drivers written in this
 #### 1.3 [[intn|intn]]
 #### 1.4 [[Keyboard logger|kbdlogger]]
 
-Fot further information on Linux device drivers/Kernel programming, see also the [[References|References]] page.
 
 ### 2 [[Synchronization methods|Synchronization methods]]
