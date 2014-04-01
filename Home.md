@@ -2,6 +2,12 @@ Welcome to the LLKDD wiki!
 
 For further information on Linux device drivers/Kernel programming, Hardware, C, git see also the [[References|References]] page.
 
+### 0 Before starting
+
+As the Linux Kernel evolves at a fast pace, some improvements are introduced making previous code obsolete/deprecated. It means, new code should use the new interfaces/methods/APIs. So far these one be listed here:
+
+### 0.1 Semaphores: They were replaced by the new mutex interface. See: [Documentation/mutex-design.txt](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/mutex-design.txt?id=455c6fdbd219161bd09b1165f11699d6d73de11c)
+
 ### 1 Device Drivers
 Right bellow one can find documentation about the device drivers written in this repository.
 
