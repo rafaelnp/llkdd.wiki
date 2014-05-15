@@ -1,3 +1,9 @@
+### What is it for ?
+
+Introduce the basic concepts and a simple driver "skeleton" with typical functions used to write a device driver and how to compile it.
+
+### 
+
 As the name says, this driver just "prints" (sends to syslog) a "hello, world" message. This a very simple piece of code that shows the very basic of the Linux device drivers development. First we include the necessary header files:
 
 ```c
@@ -47,3 +53,44 @@ module_exit(hello_exit);
 And their corresponding declaration and implementation can be found at `include/linux/module.h` and `kernel/module.c`.
 
 After compiling the driver, you execute `sudo insmod helloworld.ko` and you shall see at the syslog the `hello, world` message. To unload the driver from memory execute `sudo rmmod helloworld.ko` and you shall see the message `Goodbye, cruel world`.
+
+And in order to compile the driver code the following **Makefile** is used:
+
+```make
+TARGET = helloworld
+
+ifneq ($(KERNELRELEASE),)
+# call from kernel build system
+obj-m	:= $(TARGET).o
+
+else
+
+KERNELDIR ?= ~/src/linux
+PWD := $(shell pwd)
+
+default:
+$(MAKE) -C $(KERNELDIR) SUBDIRS=$(PWD) modules
+endif
+
+clean:
+rm -rf *.o *.ko *~ core .depend *.mod.c .*.cmd .tmp_versions .*.o.d \
+*.order *.symvers
+
+depend .depend dep:
+$(CC) $(CFLAGS) -M *.c > .depend
+
+ins: default rem
+insmod $(TARGET).ko debug=1
+
+rem:
+@if [ -n "`lsmod | grep -s $(TARGET)`" ]; then \
+rmmod $(TARGET); \
+echo "rmmod $(TARGET)"; \
+fi
+
+ifeq (.depend,$(wildcard .depend))
+include .depend
+endif
+```
+
+Place your kernel source in the `~/src/linux` directory and run `make`to compile it. Run `sudo make ins` or `sudo insmod helloworld.ko` to insert the driver (AKA module) in the Linux Kernel.
