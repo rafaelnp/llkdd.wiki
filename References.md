@@ -27,6 +27,9 @@
 
 ### C programming language
 
+[Understanding C pointers](http://shop.oreilly.com/product/0636920028000.do)
+
+[C Interfaces and Implementations: Techniques for Creating Reusable Software](http://www.amazon.com/Interfaces-Implementations-Techniques-Creating-Reusable/dp/0201498413)
 
 ### Hardware
 
