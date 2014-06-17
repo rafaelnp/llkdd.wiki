@@ -95,7 +95,7 @@ endif
 
 ### Executing the code
 
-Run `make`to compile it. Run `sudo make ins` or `sudo insmod helloworld.ko` to insert the driver (AKA module) in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following lines:
+Run `make` to compile it. Run `sudo make ins` or `sudo insmod helloworld.ko` to insert the driver (AKA module) in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following lines:
 
 ```sh
 Jun 16 21:09:19 localhost kernel: [42127.560470] Hello, world
