@@ -2,7 +2,7 @@
 
 Introduce the basic concepts and a simple driver "skeleton" with typical functions used to write a device driver and how to compile it.
 
-### 
+### Looking at the code
 
 As the name says, this driver just "prints" (sends to syslog) a "hello, world" message. This a very simple piece of code that shows the very basic of the Linux device drivers development. First we include the necessary header files:
 
@@ -92,6 +92,8 @@ ifeq (.depend,$(wildcard .depend))
 include .depend
 endif
 ```
+
+### Executing the code
 
 Run `make`to compile it. Run `sudo make ins` or `sudo insmod helloworld.ko` to insert the driver (AKA module) in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following lines:
 
