@@ -20,6 +20,8 @@
 
 [Linux Kernel/Device Drivers Slides](http://www.sysplay.in/index.php?pagefile=linux_drivers)
 
+### Udev
+
 ### Git
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
