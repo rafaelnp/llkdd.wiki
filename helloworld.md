@@ -93,4 +93,9 @@ include .depend
 endif
 ```
 
-Place your kernel source in the `~/src/linux` directory and run `make`to compile it. Run `sudo make ins` or `sudo insmod helloworld.ko` to insert the driver (AKA module) in the Linux Kernel.
+Run `make`to compile it. Run `sudo make ins` or `sudo insmod helloworld.ko` to insert the driver (AKA module) in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following lines:
+
+```sh
+Jun 16 21:09:19 localhost kernel: [42127.560470] Hello, world
+Jun 16 21:09:25 localhost kernel: [42133.989496] Goodbye, cruel world
+```
