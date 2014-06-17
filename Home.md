@@ -24,5 +24,8 @@ Right bellow one can find documentation about the device drivers written in this
 
 ### 2 [[Synchronization methods|Synchronization methods]]
 
+TODO: Write this section.
 
 ### 3 [[Troubleshooting | Troubleshooting]]
+
+Common problems that may appear during development.
