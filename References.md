@@ -22,6 +22,7 @@
 
 ### Udev
 
+[Udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
 ### Git
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
