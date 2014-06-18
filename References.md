@@ -37,4 +37,4 @@
 
 ### Hardware
 
-
+[USB Standard documents](http://www.usb.org/developers/docs/)
