@@ -23,11 +23,17 @@ The driver name, class and number of it are defined here:
 #define NR_DEVS 1
 ```
 
+Global variables for device major and minor numbers:
+
 ```c
 static int one_major = 0;
 static int one_minor = 0;
 ```
 
+The `struct file_operations` links the I/O communication between the kernel and
+user space, using function pointers to implemented functions within the driver. These
+same function are named after the system calls. The one driver implements 3 functions:
+read, open, release(close).
 ```c
 static struct file_operations one_fops = {
         .owner = THIS_MODULE,
@@ -60,20 +66,9 @@ struct one_dev {
 struct one_dev *one = NULL;
 ```
 
-
-Define the driver file operations. These are function pointers used by kernel when a call from user space is performed in order to respond to userspace requests.
-
-```c
-static struct file_operations one_fops = {
-	.owner   = THIS_MODULE,
-	.read    = one_read,
-	.open    = one_open,
-	.release = one_release,
-};
-```
+The read() file operation, it returns only a "1" character to user space.
 
 ```c
-/* The read() file opetation, it returns only a "1" character to user space */
 ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l)
 {
 	c = 1;
