@@ -90,7 +90,7 @@ main:
 
 One can see the in the assembly code the use of conditional jumping instructions. On the other hand, nobody is advocating an indiscriminate use of `goto`, but in certain well-constrained situations its use is well suited, and even elegant. 
 
-For example, in Kernel-space every CPU cycle and cache hit matters (every user wants a fast and responsive system, doesn't she/he ?). The use of `goto` provides a fast further code execution, whenever a condition inside a loop or conditional statement is matched. The code bellow illustrates a practical example in the Linux kernel real time scheduler in SMP systems (see the code [here](https://github.com/torvalds/linux/blob/391e43da797a96aeb65410281891f6d0b0e9611c/kernel/sched/rt.c#L560)):
+For example, in Kernel-space every CPU cycle and cache hit matters (every user wants a fast and responsive system, doesn't she/he ?). The use of `goto` provides a fast further code execution, whenever a condition inside a loop or conditional statement is matched. The code bellow illustrates a practical example in the Linux kernel real time scheduler in SMP systems (see the code [here](https://github.com/torvalds/linux/blob/master/kernel/sched/rt.c)):
 
 ```c
 #ifdef CONFIG_SMP
@@ -157,7 +157,13 @@ See also:[coding style, chapter 7](https://www.kernel.org/doc/Documentation/Codi
 See also:[Donald Knuth (1974), "Structured Programming with go to Statements"](http://cs.sjsu.edu/~mak/CS185C/KnuthStructuredProgrammingGoTo.pdf)
 
 
-### 0.5 Why is `C++` not used ?
+### 0.5 Kernel error codes
+
+When returning an error, it is a good practice to return the appropriate error code to the caller function. Use the already defined error codes on [include/uapi/asm-generic/errno-base.h](https://github.com/torvalds/linux/blob/master/include/uapi/asm-generic/errno-base.h) and
+[include/uapi/asm-generic/errno.h](https://github.com/torvalds/linux/blob/master/include/uapi/asm-generic/errno.h). In the Linux kernel, the error code is always a negative value, e.g. `-ENOMEM`,`-EIO`, `-ENODEV`.
+
+
+### 0.6 Why is `C++` not used ?
 
 Already answered by Linus Torvalds and other Kernel Hackers [here](http://www.tux.org/lkml/#s15-3).
 
