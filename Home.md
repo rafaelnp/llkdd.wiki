@@ -27,7 +27,7 @@ brw-rw---- 1 root disk 8, 2 Jun 23 08:30 /dev/sda2
 
 ### 0.4 Why does one use `goto` ?
 
-There is a lot of debate and flame wars regarding the `goto` statement use. And a lot of misconception too.
+There is a lot of debate and flame wars regarding the use of `goto` statement. And a lot of misconception too.
 The `goto` is nothing more than a `jmp` (jump not equal), `jne` (jump not equal), `je` (jump equal) instruction in assembly/machine language. Every [high-level programming language](http://en.wikipedia.org/wiki/High-level_programming_language) is translated (interpreted or compiled) to machine/assembly language in order to be executed by the target processor. Therefore it uses the instructions described bellow.
 
 C code:
