@@ -13,6 +13,10 @@ design.txt?id=455c6fdbd219161bd09b1165f11699d6d73de11c)
 ### 0.2 register-chrdev/unregister-chrdev
 This character device (registration) interface was deprecated in favor of [cdev interface](https://lwn.net/Articles/195805/). This interface is used to register a new char device into the Kernel.
 
+### 0.3 Major and minor numbers
+
+Many devices are accessed through the file system, specially char (character) devices. The can be found under the /dev directory.
+
 ## 1 Device Drivers
 Right bellow one can find documentation about the device drivers written in this repository.
 
