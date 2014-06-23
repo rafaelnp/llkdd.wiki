@@ -20,6 +20,8 @@
 
 [Linux Kernel/Device Drivers Slides](http://www.sysplay.in/index.php?pagefile=linux_drivers)
 
+[Major and minor numbers](http://www.linux-tutorial.info/modules.php?name=MContent&pageid=94)
+
 ### Udev
 
 [Udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
