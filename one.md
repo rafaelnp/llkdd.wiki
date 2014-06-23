@@ -12,12 +12,9 @@ This driver implementation is simple, it does not cover concurrent access and ot
 #include <linux/kernel.h>
 #include <linux/cdev.h>
 #include <linux/errno.h>
-#include <linux/types.h>
 #include <linux/device.h>
 #include <linux/slab.h>
 #include <linux/fs.h>
-#include <linux/proc_fs.h>
-#include <linux/fcntl.h>
 #include <asm/uaccess.h>
 ```
 
