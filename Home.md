@@ -4,20 +4,22 @@ For further information on Linux device drivers/Kernel programming, Hardware, C,
 
 ## 0 Before starting
 
-As the Linux Kernel evolves at a fast pace, some improvements are introduced making previous code obsolete/deprecated. It means, new code should use the new interfaces/methods/APIs. So far these one be listed here:
+As the Linux Kernel evolves at a fast pace, some improvements are introduced making previous code obsolete/deprecated. It means, new code should use the new interfaces/methods/APIs. So far these one are listed here, as well as other topics that may be not clear at a first glance.
 
 ### 0.1 Semaphores
+
 They were replaced by the new mutex interface, in order to implement concurrency management, when a process/thread can be put to sleep. See: [Documentation/mutex-design.txt](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/mutex
 design.txt?id=455c6fdbd219161bd09b1165f11699d6d73de11c)
 
 ### 0.2 register-chrdev/unregister-chrdev
+
 This character device (registration) interface was deprecated in favor of [cdev interface](https://lwn.net/Articles/195805/). This interface is used to register a new char device into the Kernel.
 
 ### 0.3 Major and minor numbers
 
-Many devices are accessed through the file system, specially char (character) devices. The can be found under the /dev directory. The kernel needs to know how to access the device. Not only does the kernel need to be told what kind of device is being accessed but also any special information, such as the partition number if it is a hard disk or if it is mouse for example. This is accomplished by the major number and minor number of that device. 
+Many devices are accessed through the file system, specially char (character) devices. They can be found under the /dev directory. The kernel needs to know how to access the device. Not only does the kernel need to be told what kind of device is being accessed but also any special information, such as the partition number if it is a hard disk or if it is mouse for example. This is accomplished by the major number and minor number of that device. 
 
-The major number is the association between the device driver and the device. All devices controlled by the same device driver have a common major number. The minor number is used to distinguish the different devices on the same controller or class/type and exposes to the kernel some device characteristics, like partition in a hard disk. The example bellow (`ls -l /dev/sd*`) lists the first hard disk partitions:
+The major number is the association between the device driver and the device. All devices controlled by the same device driver have a common major number. The minor number is used to distinguish the different devices on the same controller or class/type and exposes to the kernel some device characteristics/resources, like partition in a hard disk. The example bellow (`ls -l /dev/sd*`) lists the first hard disk partitions:
 
 ```sh
 brw-rw---- 1 root disk 8, 0 Jun 23 08:30 /dev/sda
@@ -25,10 +27,13 @@ brw-rw---- 1 root disk 8, 1 Jun 23 08:30 /dev/sda1
 brw-rw---- 1 root disk 8, 2 Jun 23 08:30 /dev/sda2
 ```
 
+The major number remains the same number, whereas the minor changes. The `0` is refers the and `1, 2` refer the first and second partition respectively.
+
 ### 0.4 Why does one use `goto` ?
 
-There is a lot of debate and flame wars regarding the use of `goto` statement. And a lot of misconception too.
-The `goto` is nothing more than a `jmp` (jump not equal), `jne` (jump not equal), `je` (jump equal) instruction in assembly/machine language. Every [high-level programming language](http://en.wikipedia.org/wiki/High-level_programming_language) is translated (interpreted or compiled) to machine/assembly language in order to be executed by the target processor. Therefore it uses the instructions described bellow.
+There is a lot of debate and regarding the use of `goto` statement, if it is a good programming practice or not.
+
+In fact, the `goto` is nothing more than a `jmp` (jump not equal), `jne` (jump not equal), `je` (jump equal) instruction in assembly/machine language. Every [high-level programming language](http://en.wikipedia.org/wiki/High-level_programming_language) is translated (interpreted or compiled) to machine/assembly language in order to be executed by the target processor. Therefore it uses the instructions described bellow.
 
 C code:
 ```c
@@ -39,6 +44,8 @@ int main(void)
 	for (int i = 0; i < 100; i++) {
 		 printf("loop iteration number %d\n", i);
 	}
+
+	return 0;
 }
 ```
 
@@ -81,9 +88,9 @@ main:
 	ret
 ```
 
-One can see the in the assembly code the use of conditional jumping instructions. On the other side, nobody is advocating an indiscriminate use of `goto`, but in certain well-constrained situations its use is well suited, and even elegant. 
+One can see the in the assembly code the use of conditional jumping instructions. On the other hand, nobody is advocating an indiscriminate use of `goto`, but in certain well-constrained situations its use is well suited, and even elegant. 
 
-For example, in Kernel-space every CPU cycle and cache hit matters (every user wants a fast and responsive system, doesn't it ?). The use of `goto` provides a fast way of further code execution, whenever a condition inside a loop or conditional statement is matched. The code bellow illustrates a pratical example in the Linux real time scheduler in SMP systems (see the code [here](https://github.com/torvalds/linux/blob/391e43da797a96aeb65410281891f6d0b0e9611c/kernel/sched/rt.c#L560)):
+For example, in Kernel-space every CPU cycle and cache hit matters (every user wants a fast and responsive system, doesn't she/he ?). The use of `goto` provides a fast further code execution, whenever a condition inside a loop or conditional statement is matched. The code bellow illustrates a practical example in the Linux kernel real time scheduler in SMP systems (see the code [here](https://github.com/torvalds/linux/blob/391e43da797a96aeb65410281891f6d0b0e9611c/kernel/sched/rt.c#L560)):
 
 ```c
 #ifdef CONFIG_SMP
@@ -143,7 +150,7 @@ next:
 }
 ```
 
-This function is used to find "spare CPU time" in other CPUs in a SMP system. If it doesn't, the current CPU is skipped and the spinlock is unlocked and it can iterate loop quickly.
+This function is used to find spare CPU time in other CPUs in a SMP system and borrow it to a CPU that needs it. If it doesn't, the current CPU is skipped and the spinlock is unlocked and it can iterate loop quickly.
 
 See also:[coding style, chapter 7](https://www.kernel.org/doc/Documentation/CodingStyle)
 
