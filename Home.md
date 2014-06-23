@@ -16,6 +16,7 @@ This character device (registration) interface was deprecated in favor of [cdev 
 ### 0.3 Major and minor numbers
 
 Many devices are accessed through the file system, specially char (character) devices. The can be found under the /dev directory. The kernel needs to know how to access the device. Not only does the kernel need to be told what kind of device is being accessed but also any special information, such as the partition number if it is a hard disk or if it is mouse for example. This is accomplished by the major number and minor number of that device. 
+
 The major number is the association between the device driver and the device. All devices controlled by the same device driver have a common major number. The minor number is used to distinguish the different devices on the same controller or class/type and exposes to the kernel some device characteristics, like partition in a hard disk. The example bellow (`ls -l /dev/sd*`) lists the first hard disk partitions:
 
 ```sh
