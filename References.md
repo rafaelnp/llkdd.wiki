@@ -10,6 +10,8 @@
 
 [The Linux Kernel API](https://www.kernel.org/doc/htmldocs/kernel-api/index.html)
 
+[The linux-kernel mailing list FAQ](http://www.tux.org/lkml/)
+
 
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
