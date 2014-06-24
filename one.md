@@ -6,6 +6,8 @@ The `one` device driver (/dev/one) performs the same job as `/dev/zero`, just wi
 
 This driver implementation is simple, it does not cover concurrent access and other necessary techniques to write a robust/reliable device driver, which also in this case is not necessary.
 
+Right bellow are the necessary header files for the one driver:
+
 ```c
 #include <linux/init.h>
 #include <linux/module.h>
@@ -36,7 +38,10 @@ static int one_minor = 0;
 The `struct file_operations` links the I/O communication between the kernel and
 user space, using function pointers to implemented functions within the driver. These
 same function are named after the system calls. The one driver implements 3 functions:
-read, open, release(close).
+read, open, release(close). The line `.owner = THIS_MODULE` tells the kernel the current
+driver is "owns" this scruct, in other words, associates the function pointer to the system
+calls that have the same names.
+
 ```c
 static struct file_operations one_fops = {
         .owner = THIS_MODULE,
@@ -46,19 +51,54 @@ static struct file_operations one_fops = {
 };
 ```
 
-```c
-ret = alloc_chrdev_region(&dev, one_minor, NR_DEVS, DEVNAME);
-```
+The function `alloc_chrdev_region` allocates dynamically the major and minor device numbers:
 
 ```c
-one = kmalloc(sizeof(struct one_dev), GFP_KERNEL);
+int alloc_chrdev_region(dev_t *dev, unsigned int firstminor, unsigned int count, char *name);
 ```
+
+|  Parameters  |   type    | Description  |
+|--------------|-----------|--------------|
+|    *dev      |  output   | holds the frist allocated number (major and minor) |
+|  firstminor  |   input   | requested first minor number to use, normally 0 |
+|    count     |   input   | the number of minor numbers required |
+|    *name     |   input   | associated driver name |
+|    int       |  return   | returns 0 on success, negative error code on fail |
+
+
+The `kmalloc` function allocates memory in kernl-space, normally used when the amount of memory is smaller than a page size:
+
+```c
+void * kmalloc(size_t size, gfp_t flags);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|    size    |   input   | amount of bytes to be allocated |
+|    flags   |   input   | specifies the kind of allocation to ne done. See table bellow |
+|    void *  |  return   | Ponter to the allocated memory on sucess, `NULL` on fail |
+
+The main flags are listed bellow. For complete infos see [include/linux/gfp.h](https://github.com/torvalds/linux/blob/master/include/linux/gfp.h)
+
+| Parameters |  Description  |
+|------------|---------------|
+|  GFP_USER  | Allocate memory on behalf of user. May sleep |
+| GFP_KERNEL | Allocate normal kernel ram. May sleep |
+| GFP_ATOMIC | Allocation will not sleep. May use emergency pools. For example, use this inside interrupt handlers |
+| GFP_HIGHUSER | Allocate pages from high memory |
+|   GFP_NOIO   | Do not do any I/O at all while trying to get memory |
+|   GFP_NOFS   | Do not make any filesystem calls while trying to get memory |
+|   GFP_NOWAIT | Allocation will not sleep |
 
 
 ```c
 one->one_class = class_create(THIS_MODULE, CLASSNAME);
 
 ```
+
+| Parameters |  Description |
+|------------|--------------|
+
 
 ```c
 struct one_dev {
@@ -84,13 +124,7 @@ ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l)
 }
 ```
 
-```c
-int one_release(struct inode *inode, struct file *filp)
-{
-	return 0;
-}
-```
-
+As we don't need to take care further operations (e.g. concurrency) the `open` and `release` functions, so they just return zero to user-space. 
 
 ```c
 int one_open(struct inode *inode, struct file *filp)
@@ -98,6 +132,14 @@ int one_open(struct inode *inode, struct file *filp)
 	return 0;
 }
 ```
+
+```c
+int one_release(struct inode *inode, struct file *filp)
+{
+	return 0;
+}
+```
+
 
 
 ```c
