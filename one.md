@@ -35,6 +35,12 @@ static int one_major = 0;
 static int one_minor = 0;
 ```
 
+The `dev_t` is a typedef to a 32-bit unsigned integer, where the first 12 bits represent the major number and the last 20 bits represent the minor number. For the sake of convenience, there is a macro called `MKDEV` that gathers a major and minor and returns a `dev_t`.
+
+```c
+ dev_t devnum = MKDEV(major, minor);
+```
+
 The `struct file_operations` links the I/O communication between the kernel and
 user space, using function pointers to implemented functions within the driver. These
 same function are named after the system calls. The one driver implements 3 functions:
@@ -51,7 +57,20 @@ static struct file_operations one_fops = {
 };
 ```
 
-The function `alloc_chrdev_region` allocates dynamically the major and minor device numbers:
+
+TODO: 
+
+```c
+struct one_dev {
+	struct cdev one_cdev;
+	struct device *one_device;
+	struct class *one_class;
+};
+struct one_dev *one = NULL;
+```
+
+We take now a closer look to the `one_init()`function, and explain what it does in more detail. 
+We start with the `alloc_chrdev_region` function, responsible for allocating dynamically the major and minor device numbers:
 
 ```c
 int alloc_chrdev_region(dev_t *dev, unsigned int firstminor, unsigned int count, char *name);
@@ -66,7 +85,7 @@ int alloc_chrdev_region(dev_t *dev, unsigned int firstminor, unsigned int count,
 |    int       |  return   | returns 0 on success, negative error code on fail |
 
 
-The `kmalloc` function allocates memory in kernl-space, normally used when the amount of memory is smaller than a page size:
+The `kmalloc` function allocates memory in kernel-space, normally used when the amount of memory is smaller than a page size:
 
 ```c
 void * kmalloc(size_t size, gfp_t flags);
@@ -75,8 +94,8 @@ void * kmalloc(size_t size, gfp_t flags);
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
 |    size    |   input   | amount of bytes to be allocated |
-|    flags   |   input   | specifies the kind of allocation to ne done. See table bellow |
-|    void *  |  return   | Ponter to the allocated memory on sucess, `NULL` on fail |
+|    flags   |   input   | specifies the kind of allocation to be done. See table bellow |
+|    void *  |  return   | pointer to the allocated memory on success, `NULL` on fail |
 
 The main flags are listed bellow. For complete infos see [include/linux/gfp.h](https://github.com/torvalds/linux/blob/master/include/linux/gfp.h)
 
@@ -96,18 +115,34 @@ one->one_class = class_create(THIS_MODULE, CLASSNAME);
 
 ```
 
-| Parameters |  Description |
-|------------|--------------|
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
 
 
 ```c
-struct one_dev {
-	struct cdev one_cdev;
-	struct device *one_device;
-	struct class *one_class;
-};
-struct one_dev *one = NULL;
+device_create
 ```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+
+
+
+
+As we don't need to take care further operations (e.g. concurrency) the `open` and `release` functions, so they just return zero to user-space.  They are executed when the user-space invoke the `open`and `close` system calls respectively.
+
+```c
+int one_open(struct inode *inode, struct file *filp)
+{
+	return 0;
+}
+
+int one_release(struct inode *inode, struct file *filp)
+{
+	return 0;
+}
+```
+
 
 The read() file operation, it returns only a "1" character to user space.
 
@@ -121,22 +156,6 @@ ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l)
 		return -EFAULT;
 	else
 		return 1;
-}
-```
-
-As we don't need to take care further operations (e.g. concurrency) the `open` and `release` functions, so they just return zero to user-space. 
-
-```c
-int one_open(struct inode *inode, struct file *filp)
-{
-	return 0;
-}
-```
-
-```c
-int one_release(struct inode *inode, struct file *filp)
-{
-	return 0;
 }
 ```
 
