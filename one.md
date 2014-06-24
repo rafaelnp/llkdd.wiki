@@ -186,7 +186,7 @@ ssize_t (*read)(struct file *f, char __user *u, size_t size, loff_t *l);
 |     *l     |   input   | pointer to the current reading position/offset |
 |   ssize_t  |  return   | a nonnegative return value represents the number of bytes successfully read, on fail a negative error code |
 
-The `one_read` implements operation, returning only a "1" to user-space. In order to do so, the `copy_to_user`function is used. If an error occurs, an `-EFAULT` is returned to user space.
+The `one_read` implements this operation, returning only a "1" to user-space. In order to do so, the `copy_to_user`function is used. If an error occurs, an `-EFAULT` is returned to user space.
 
 ```c
 unsigned long copy_to_user(void __user *to, const void *from, unsigned long count);
