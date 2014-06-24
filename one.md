@@ -298,6 +298,33 @@ void one_cleanup(void)
 
 ### 3 Executing the code
 
+Run `make` to compile it. Run `sudo make ins` or `sudo insmod one.ko` to insert the driver in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following line:
+
 ```sh
-dd if=/dev/one of=foo.txt bs=1 count=10
+Jun 16 21:09:19 localhost kernel: [41443.956311] one<Major, Minor>: <248, 0>
+```
+
+and also run `lsmod` and the output should be like this:
+
+```sh
+% lsmod | grep one
+one                    12718  0
+```
+
+To read from `/dev/one` execute:
+
+```sh
+dd if=/dev/one of=one.txt bs=1 count=10
+```
+
+Open the `one.txt` file in an editor capable of show the hexadecimal representation and this should be its contents:
+
+```
+01 01 01 01 01 01 01 01 01 01
+``` 
+
+In the end remove the driver from the kernel using:
+
+```sh
+sudo rmmod one.ko
 ```
