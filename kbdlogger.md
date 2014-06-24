@@ -6,6 +6,6 @@
 
 #### 2.1 Driver initialization
 
-### 2.2 Driver cleanup
+#### 2.2 Driver cleanup
 
 ### 3 Executing the code
