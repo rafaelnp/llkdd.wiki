@@ -109,7 +109,7 @@ int alloc_chrdev_region(dev_t *dev, unsigned int firstminor, unsigned int count,
 |    int       |  return   | returns 0 on success, negative error code on fail |
 
 
-The `kmalloc` function allocates memory in kernel-space, normally used when the amount of memory is smaller than a page size:
+`kmalloc`: allocate memory in kernel-space, normally used when the amount of memory is smaller than a page size.
 
 ```c
 void * kmalloc(size_t size, gfp_t flags);
@@ -134,6 +134,8 @@ The main flags are listed bellow. For complete infos see [include/linux/gfp.h](h
 |   GFP_NOWAIT | Allocation will not sleep |
 
 
+`class:create`:
+
 ```c
 one->one_class = class_create(THIS_MODULE, CLASSNAME);
 
@@ -143,6 +145,7 @@ one->one_class = class_create(THIS_MODULE, CLASSNAME);
 |------------|-----------|--------------|
 
 
+`device_create`:
 ```c
 device_create
 ```
@@ -183,8 +186,6 @@ ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l);
 		return 1;
 }
 ```
-
-
 
 
 
@@ -272,7 +273,7 @@ static void __exit one_exit(void)
 Which calls the `one_cleanup` function, which is also used be the `one_init()`function. The used functions are briefly described bellow and should be called in the order they are presented here.
 
 
-The `cdev_del` removes p  struct from the system. 
+`cdev_del`: remove chardev from the system. 
 
 ```c
 void cdev_del(struct cdev *p);
@@ -283,7 +284,8 @@ void cdev_del(struct cdev *p);
 |     *p     |   input   | pointer to the cdev structure to be removed |
 
 
-The `device_destroy`
+`device_destroy`: remove a previously created device from the system.
+
 ```c
 void device_destroy(struct class *cls, dev_t devt);	
 ```
@@ -293,23 +295,31 @@ void device_destroy(struct class *cls, dev_t devt);
 |    *cls    |   input   | pointer to the associated device class in sysfs |
 |    dev_t   |   input   | device number (major, minor) to be deallocated |
 
+
+`class_destroy`: remove a previously created class from sysfs.
+
 ```c
 void class_destroy(struct class *cls);
 ```
 
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
+|    *cls    |   input   |  pointer to the structure to be deallocated |
 
 
+`kree`: Free the previously allocated memory with `kmalloc`. If *p is `NULL`, no operation is performed.
+Don't free memory not originally allocated by `kmalloc` or you will run into trouble.
+ 
 ```c
-kfree(const void * objp);
+kfree(const void *p);
 ```
 
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
+|     *p     |   input   | pointer to the address returned by `kmalloc` |
 
 
-The `unregister_chrdev_region` returns a range of device numbers previously allocated.
+`unregister_chrdev_region`: Return a range of device numbers previously allocated.
 
 ```c
 void unregister_chrdev_region(dev_t from, unsigned count);
@@ -317,8 +327,9 @@ void unregister_chrdev_region(dev_t from, unsigned count);
 
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
-|   from     |   input   |
-|   count    |   input   |
+|   from     |   input   | the first in the range of numbers to unregister |
+|   count    |   input   | the number of device numbers to unregister |
+
 
 ### 3 Executing the code
 
