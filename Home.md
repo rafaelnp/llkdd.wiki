@@ -157,13 +157,26 @@ See also:[coding style, chapter 7](https://www.kernel.org/doc/Documentation/Codi
 See also:[Donald Knuth (1974), "Structured Programming with go to Statements"](http://cs.sjsu.edu/~mak/CS185C/KnuthStructuredProgrammingGoTo.pdf)
 
 
-### 0.5 Kernel error codes
+### 0.5 Macros
+
+The Linux Kernel developers make an extensive use of the preprocessor. Here are listed some relevant macros normally found on device drivers:
+ 
+` __init`: this definition tells the kernel that the given function is used only at initialization time.
+
+`__initdata`: does the same as `__init`, but regarding the data used in the initialization time.
+
+`__exit`: does the same as `__init`, but regarding the termination time, when the driver is unloaded from kernel memory.
+
+`__user`: tells the kernel this pointer is used on user space and cannot be trusted. One practical is, this pointer cannot lie in the moment it is accessed in main memory, but in swap partition on disk, and generate a page fault, followed by the process to be put to sleep. Pointers that communicated with user space must always be dealt with caution.
+
+
+### 0.6 Kernel error codes
 
 When returning an error, it is a good practice to return the appropriate error code to the caller function. Use the already defined error codes on [include/uapi/asm-generic/errno-base.h](https://github.com/torvalds/linux/blob/master/include/uapi/asm-generic/errno-base.h) and
 [include/uapi/asm-generic/errno.h](https://github.com/torvalds/linux/blob/master/include/uapi/asm-generic/errno.h). In the Linux kernel, the error code is always a negative value, e.g. `-ENOMEM`,`-EIO`, `-ENODEV`.
 
 
-### 0.6 Why is `C++` not used ?
+### 0.7 Why is `C++` not used ?
 
 Already answered by Linus Torvalds and other Kernel Hackers [here](http://www.tux.org/lkml/#s15-3).
 
