@@ -134,25 +134,53 @@ The main flags are listed bellow. For complete infos see [include/linux/gfp.h](h
 |   GFP_NOWAIT | Allocation will not sleep |
 
 
-`class:create`:
+`class_create`:
 
 ```c
-one->one_class = class_create(THIS_MODULE, CLASSNAME);
-
+class_create(THIS_MODULE, CLASSNAME);
+class* class_create(struct module *owner, const char *name)
 ```
 
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
 
 
-`device_create`:
+`device_create`: 
+
 ```c
-device_create
+device_create(one->one_class, NULL, dev, NULL, DEVNAME);
+struct device *device_create(struct class *cls, struct device *parent, dev_t devt, void *drvdata, const char *fmt, ...);
 ```
 
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
+|    *cls    |   input   | pointer to the associated class struct in sysfs |
 
+
+`cdev_init`: Initialize `cdev`, remembering `fops`, making it ready to add to the system with `cdev_add`. 
+
+```c
+void cdev_init(struct cdev *cdev, const struct file_operations *fops);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|   *cdev    |  in/out   | pointer to the struct to be initialized |
+|   *fops    |  input    | pointer to the file_operations for this device |
+
+
+`cdev_add`: add the device to the system, making it live immediately. A negative error code is returned on failure. 
+
+```c
+int cdev_add(struct cdev *p, dev_t dev, unsigned count);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|     *p     |   input   | pointer to the `cdev` structure for the device |
+|    dev     |   input   | the first device number for which this device is responsible |
+|   count    |   input   | the number of consecutive minor numbers corresponding to this device |
+|    int     |   return  | Zero on success, a negative error code is returned on failure |
 
 
 #### 2.2 User-space communication
@@ -170,7 +198,6 @@ int one_release(struct inode *inode, struct file *filp)
 	return 0;
 }
 ```
-
 
 `read`: read data from the device.
 
@@ -197,39 +224,8 @@ unsigned long copy_to_user(void __user *to, const void *from, unsigned long coun
 |    *to     |   output  | pointer to the buffer in user-space |
 |   *from    |   input   | pointer to the buffer holding the data in kernel-space |
 |   count    |   input   | number of bytes to be copied to user-space |
-|    long    |  return   | returns zero on success or non-zero to indicate the number of bytes that weren't transferred |
+| unsigned long |  return   | returns zero on success or non-zero to indicate the number of bytes that weren't transferred |
 
-
-```c
-static int __init one_init(void)
-{
-	if (ret < 0) {
-		printk(KERN_WARNING "one: can't get major %d\n", one_major);
-		return ret;
-	}
-
-	printk(KERN_INFO "%s<Major, Minor>: <%d, %d>\n", DEVNAME, MAJOR(dev), MINOR(dev));
-	one = kmalloc(sizeof(struct one_dev), GFP_KERNEL);
-
-	if (!one) {
-		unregister_chrdev_region(dev, NR_DEVS);
-		ret = -ENOMEM;
-		return ret;
-	}
-
-	/* creates the device class under /sys */
-	one->one_class = class_create(THIS_MODULE, CLASSNAME);
-
-	/* creates the device class under /dev in cooperation with udev */
-	one->one_device = device_create(one->one_class, NULL, dev, NULL, DEVNAME);
-
-	/* char device registration */
-	devno = MKDEV(one_major, one_minor);
-	cdev_init(&one->one_cdev, &one_fops);
-	one->one_cdev.owner = THIS_MODULE;
-	one->one_cdev.ops = &one_fops;
-	err = cdev_add(&one->one_cdev, devno, NR_DEVS);
-```
 
 
 #### 2.3 Driver cleanup
