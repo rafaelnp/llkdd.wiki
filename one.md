@@ -106,7 +106,7 @@ int alloc_chrdev_region(dev_t *dev, unsigned int firstminor, unsigned int count,
 |  firstminor  |   input   | requested first minor number to use, normally 0 |
 |    count     |   input   | the number of minor numbers required |
 |    *name     |   input   | associated driver name |
-|    int       |  return   | returns 0 on success, negative error code on fail |
+|    int       |  return   | returns 0 on success, negative error code on failure |
 
 
 `kmalloc`: allocate memory in kernel-space, normally used when the amount of memory is smaller than a page size.
@@ -119,7 +119,7 @@ void * kmalloc(size_t size, gfp_t flags);
 |------------|-----------|--------------|
 |    size    |   input   | amount of bytes to be allocated |
 |    flags   |   input   | specifies the kind of allocation to be done. See table bellow |
-|    void *  |  return   | pointer to the allocated memory on success, `NULL` on fail |
+|    void *  |  return   | pointer to the allocated memory on success, `NULL` on failure |
 
 The main flags are listed bellow. For complete infos see [include/linux/gfp.h](https://github.com/torvalds/linux/blob/master/include/linux/gfp.h)
 
@@ -211,7 +211,7 @@ ssize_t (*read)(struct file *f, char __user *u, size_t size, loff_t *l);
 |     *u     |   input   | pointer to the buffer that stores data to be read from the device |
 |    size    |   input   | number of bytes to be read |
 |     *l     |   input   | pointer to the current reading position/offset |
-|   ssize_t  |  return   | a nonnegative return value represents the number of bytes successfully read, on fail a negative error code |
+|   ssize_t  |  return   | a nonnegative return value represents the number of bytes successfully read, on failure a negative error code |
 
 The `one_read` implements this operation, returning only a "1" to user-space. In order to do so, the `copy_to_user`function is used. If an error occurs, an `-EFAULT` is returned to user space.
 
