@@ -171,38 +171,38 @@ int one_release(struct inode *inode, struct file *filp)
 }
 ```
 
-The read() file operation returns only a "1" to user space as an integer. It has the following prototype:
+
+`read`: read data from the device.
 
 ```c
-ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l);
-```
-{
-	c = 1;
-
-	/* copy the buffer to user space */
-	if (copy_to_user(u, &c, 1) != 0)
-		return -EFAULT;
-	else
-		return 1;
-}
+ssize_t (*read)(struct file *f, char __user *u, size_t size, loff_t *l);
 ```
 
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|     *f     |   input   | pointer to the structure that represents the file to be open |
+|     *u     |   input   | pointer to the buffer that stores data to be read from the device |
+|    size    |   input   | number of bytes to be read |
+|     *l     |   input   | pointer to the current reading position/offset |
+|   ssize_t  |  return   | a nonnegative return value represents the number of bytes successfully read, on fail a negative error code |
 
+The `one_read` implements operation, returning only a "1" to user-space. In order to do so, the `copy_to_user`function is used. If an error occurs, an `-EFAULT` is returned to user space.
 
-Initializes the driver and create the /dev/ and /sys/ files. 
+```c
+unsigned long copy_to_user(void __user *to, const void *from, unsigned long count);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|    *to     |   output  | pointer to the buffer in user-space |
+|   *from    |   input   | pointer to the buffer holding the data in kernel-space |
+|   count    |   input   | number of bytes to be copied to user-space |
+|    long    |  return   | returns zero on success or non-zero to indicate the number of bytes that weren't transferred |
+
 
 ```c
 static int __init one_init(void)
 {
-	int ret = 0;
-	int err = 0;
-	int devno;
-	dev_t dev = 0;
-
-	/* allocates a major and minor dynamically */
-	ret = alloc_chrdev_region(&dev, one_minor, NR_DEVS, DEVNAME);
-	one_major = MAJOR(dev);
-
 	if (ret < 0) {
 		printk(KERN_WARNING "one: can't get major %d\n", one_major);
 		return ret;
@@ -217,25 +217,11 @@ static int __init one_init(void)
 		return ret;
 	}
 
-	memset(one, 0, sizeof(struct one_dev));
-
 	/* creates the device class under /sys */
 	one->one_class = class_create(THIS_MODULE, CLASSNAME);
 
-	if (!one->one_class) {
-		printk(KERN_ERR " Error creating device class %s", DEVNAME);
-		ret = -ENOMEM;
-		goto fail;
-	}
-
 	/* creates the device class under /dev in cooperation with udev */
 	one->one_device = device_create(one->one_class, NULL, dev, NULL, DEVNAME);
-
-	if (!one->one_device) {
-		printk(KERN_ERR " Error creating device %s", DEVNAME);
-		ret = -ENOMEM;
-		goto fail;
-	}
 
 	/* char device registration */
 	devno = MKDEV(one_major, one_minor);
@@ -243,24 +229,12 @@ static int __init one_init(void)
 	one->one_cdev.owner = THIS_MODULE;
 	one->one_cdev.ops = &one_fops;
 	err = cdev_add(&one->one_cdev, devno, NR_DEVS);
-
-	if (err) {
-		printk(KERN_NOTICE "Error %d adding /dev/one", err);
-		ret = err;
-		goto fail;
-	}
-
-	return 0;
-fail:
-	one_cleanup();
-	return ret;
-}
 ```
 
 
 #### 2.3 Driver cleanup
 
-When device's use is done, its driver should give back the allocated resources before it is removed from kernel-space. This is performed by calling the `one_exit()`function:
+When device's use is done, its driver should give back the allocated resources before it is removed from kernel-space. This is performed by calling the `one_exit`function:
 
 ```c
 static void __exit one_exit(void)
@@ -270,10 +244,10 @@ static void __exit one_exit(void)
 }
 ```
 
-Which calls the `one_cleanup` function, which is also used be the `one_init()`function. The used functions are briefly described bellow and should be called in the order they are presented here.
+Which calls the `one_cleanup` function, which is also used be the `one_init`function. The used functions are briefly described bellow and should be called in the order they are presented here.
 
 
-`cdev_del`: remove chardev from the system. 
+`cdev_del`: remove `cdev` from the system. 
 
 ```c
 void cdev_del(struct cdev *p);
