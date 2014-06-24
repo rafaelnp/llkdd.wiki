@@ -24,6 +24,8 @@
 
 [Major and minor numbers](http://www.linux-tutorial.info/modules.php?name=MContent&pageid=94)
 
+[The zen of kobjects](http://lwn.net/Articles/51437/)
+
 ### Udev
 
 [Udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
