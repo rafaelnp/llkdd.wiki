@@ -58,7 +58,7 @@ static struct file_operations one_fops = {
 ```
 
 
-TODO: 
+For convenience and a good practice as well, the `struct one_dev` is used, so the other structs needed can be found and manipulated easily together:
 
 ```c
 struct one_dev {
@@ -68,6 +68,30 @@ struct one_dev {
 };
 struct one_dev *one = NULL;
 ```
+
+`struct cdev` see: [include/linux/cdev.h:12](https://github.com/torvalds/linux/blob/master/include/linux/cdev.h#L12)
+
+```c
+struct cdev {
+	struct kobject kobj;
+	struct module *owner;
+	const struct file_operations *ops;
+	struct list_head list;
+	dev_t dev;
+	unsigned int count;
+};
+```
+
+
+`struct device` see:[include/linux/device.h:658](https://github.com/torvalds/linux/blob/master/include/linux/device.h#L658)
+
+
+`struct class` see: [include/linux/device.h:323](https://github.com/torvalds/linux/blob/master/include/linux/device.h#L323)
+
+These two structs are not copied here because of their size and complexity. For the current driver purpose, they are used to tell the kernel that a new driver must be registered with the sysfs and to create an entry under the `/dev` directory.
+
+
+#### Driver initialization 
 
 We take now a closer look to the `one_init()`function, and explain what it does in more detail. 
 We start with the `alloc_chrdev_region` function, responsible for allocating dynamically the major and minor device numbers:
@@ -128,6 +152,7 @@ device_create
 
 
 
+#### User-space communication
 
 As we don't need to take care further operations (e.g. concurrency) the `open` and `release` functions, so they just return zero to user-space.  They are executed when the user-space invoke the `open`and `close` system calls respectively.
 
@@ -143,11 +168,11 @@ int one_release(struct inode *inode, struct file *filp)
 }
 ```
 
-
-The read() file operation, it returns only a "1" character to user space.
+The read() file operation returns only a "1" to user space as an integer. It has the following prototype:
 
 ```c
-ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l)
+ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l);
+```
 {
 	c = 1;
 
@@ -160,30 +185,6 @@ ssize_t one_read(struct file *f, char __user *u, size_t size, loff_t *l)
 ```
 
 
-
-```c
-/*
- * Allocated resources cleanup.
- */
-void one_cleanup(void)
-{
-	dev_t dev;
-	dev = MKDEV(one_major, one_minor);
-
-	if (&one->one_cdev)
-		cdev_del(&one->one_cdev);
-
-	if (one->one_device)
-		device_destroy(one->one_class, dev);
-
-	if (one->one_class)
-		class_destroy(one->one_class);
-
-	if (one)
-		kfree(one);
-	unregister_chrdev_region(dev, NR_DEVS);
-}
-```
 
 
 
@@ -255,6 +256,11 @@ fail:
 }
 ```
 
+
+#### Driver cleanup
+
+
+
 ```c
 /* dealocate the drivers data and unload it from kernel space memory */
 static void __exit one_exit(void)
@@ -262,4 +268,36 @@ static void __exit one_exit(void)
 	one_cleanup();
 	printk(KERN_INFO "Removing %s driver", DEVNAME);
 }
+```
+
+
+```c
+/*
+ * Allocated resources cleanup.
+ */
+void one_cleanup(void)
+{
+	dev_t dev;
+	dev = MKDEV(one_major, one_minor);
+
+	if (&one->one_cdev)
+		cdev_del(&one->one_cdev);
+
+	if (one->one_device)
+		device_destroy(one->one_class, dev);
+
+	if (one->one_class)
+		class_destroy(one->one_class);
+
+	if (one)
+		kfree(one);
+	unregister_chrdev_region(dev, NR_DEVS);
+}
+```
+
+
+#### Executing the code
+
+```sh
+dd if=/dev/one of=foo.txt bs=1 count=10
 ```
