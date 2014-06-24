@@ -1,8 +1,8 @@
 ### Intn driver
 
-### What is it for ?
+### 1 What is it for ?
 
-### Looking at the code
+### 2 Looking at the code
 
 ```c
 #include <linux/init.h>
@@ -18,4 +18,4 @@
 ```
 
 
-### Executing the code
+### 3 Executing the code
