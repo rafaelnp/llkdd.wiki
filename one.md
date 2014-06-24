@@ -259,10 +259,9 @@ fail:
 
 #### 2.3 Driver cleanup
 
-
+When device's use is done, its driver should give back the allocated resources before it is removed from kernel-space. This is performed by calling the `one_exit()`function:
 
 ```c
-/* dealocate the drivers data and unload it from kernel space memory */
 static void __exit one_exit(void)
 {
 	one_cleanup();
@@ -270,31 +269,56 @@ static void __exit one_exit(void)
 }
 ```
 
+Which calls the `one_cleanup` function, which is also used be the `one_init()`function. The used functions are briefly described bellow and should be called in the order they are presented here.
+
+
+The `cdev_del` removes p  struct from the system. 
 
 ```c
-/*
- * Allocated resources cleanup.
- */
-void one_cleanup(void)
-{
-	dev_t dev;
-	dev = MKDEV(one_major, one_minor);
-
-	if (&one->one_cdev)
-		cdev_del(&one->one_cdev);
-
-	if (one->one_device)
-		device_destroy(one->one_class, dev);
-
-	if (one->one_class)
-		class_destroy(one->one_class);
-
-	if (one)
-		kfree(one);
-	unregister_chrdev_region(dev, NR_DEVS);
-}
+void cdev_del(struct cdev *p);
 ```
 
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|     *p     |   input   | pointer to the cdev structure to be removed |
+
+
+The `device_destroy`
+```c
+void device_destroy(struct class *cls, dev_t devt);	
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|    *cls    |   input   | pointer to the associated device class in sysfs |
+|    dev_t   |   input   | device number (major, minor) to be deallocated |
+
+```c
+void class_destroy(struct class *cls);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+
+
+```c
+kfree(const void * objp);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+
+
+The `unregister_chrdev_region` returns a range of device numbers previously allocated.
+
+```c
+void unregister_chrdev_region(dev_t from, unsigned count);
+```
+
+| Parameters |   type    | Description  |
+|------------|-----------|--------------|
+|   from     |   input   |
+|   count    |   input   |
 
 ### 3 Executing the code
 
@@ -317,7 +341,7 @@ To read from `/dev/one` execute:
 dd if=/dev/one of=one.txt bs=1 count=10
 ```
 
-Open the `one.txt` file in an editor capable of show the hexadecimal representation and this should be its contents:
+Open the `one.txt` file in an editor capable of show the hexadecimal representation and this should be ten 1's:
 
 ```
 01 01 01 01 01 01 01 01 01 01
