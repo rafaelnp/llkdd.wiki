@@ -1,7 +1,11 @@
 ### Keyboard Logger driver
 
-### What is it for ?
+### 1 What is it for ?
 
-### Looking at the code
+### 2 Looking at the code
 
-### Executing the code
+#### 2.1 Driver initialization
+
+### 2.2 Driver cleanup
+
+### 3 Executing the code
