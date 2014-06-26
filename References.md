@@ -16,6 +16,8 @@
 
 [Myths, Lies, and Truths about the Linux kernel](http://kroah.com/log/linux/ols_2006_keynote.html)
 
+[LWN.net Kernel Index](https://lwn.net/Kernel/Index/)
+
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
 
@@ -29,9 +31,13 @@
 
 [The zen of kobjects](http://lwn.net/Articles/51437/)
 
-### Udev
+### Udev and Sysfs
 
 [Udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
+
+[Driving Me Nuts - Device Classes](http://www.linuxjournal.com/article/6872)
+
+
 ### Git
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
