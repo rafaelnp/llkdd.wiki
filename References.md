@@ -38,6 +38,8 @@
  
 [Git Pro Book (online)](http://git-scm.com/book)
 
+[A Hacker’s Guide to Git](http://wildlyinaccurate.com/a-hackers-guide-to-git?utm_source=hackernewsletter&utm_medium=email&utm_term=books)
+
 ### C programming language
 
 [The C programming Language](http://www.amazon.de/Programming-Language-Prentice-Hall-Software/dp/0131103628/ref=pd_sim_eb_7?ie=UTF8&refRID=1TR25QW1RKSVFV83VPAY)
