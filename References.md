@@ -31,6 +31,8 @@
 
 [The zen of kobjects](http://lwn.net/Articles/51437/)
 
+[Driver porting: Device model overview](https://lwn.net/Articles/31185/)
+
 ### Udev and Sysfs
 
 [Udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
