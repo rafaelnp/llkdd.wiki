@@ -31,17 +31,18 @@
 
 [The zen of kobjects](http://lwn.net/Articles/51437/)
 
-
-### Udev and Sysfs
-
-[Udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
-
 [Driving Me Nuts - Device Classes](http://www.linuxjournal.com/article/6872)
 
 [Driver porting: Device model overview](https://lwn.net/Articles/31185/)
 
 [Driver porting: Devices and attributes](https://lwn.net/Articles/31220/)
 
+
+### Udev
+
+[udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
+
+[udev - debian wiki](https://wiki.debian.org/udev)
 
 ### Git
 
