@@ -44,6 +44,11 @@
 
 [udev - debian wiki](https://wiki.debian.org/udev)
 
+[libudev and Sysfs Tutorial](/http://www.signal11.us/oss/udev/)
+
+[Writing udev rules](http://reactivated.net/writing_udev_rules.html)
+
+
 ### Git
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
