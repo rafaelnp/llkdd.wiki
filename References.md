@@ -39,6 +39,7 @@
 
 [Driver porting: Devices and attributes](https://lwn.net/Articles/31220/)
 
+[Linux Input Core - past, present and future](http://www.free-it.org/archiv/LT_History/2003/talks/096/paper.pdf)
 
 ### Udev
 
