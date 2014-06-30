@@ -18,6 +18,8 @@
 
 [LWN.net Kernel Index](https://lwn.net/Kernel/Index/)
 
+[Free Eelctrons Linux Kernel documentation](http://free-electrons.com/docs/)
+
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
 
