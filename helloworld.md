@@ -16,17 +16,17 @@ The next spet is to include the driver entry and exit point to the Kernel:
 ```c
 static int hello_init(void)
 {
-        printk(KERN_ALERT "Hello, world\n");
+        pr_alert("Hello, world\n");
         return 0;
 }
 
 static void hello_exit(void)
 {
-        printk(KERN_ALERT "Goodbye, cruel world\n");
+        pr_alert("Goodbye, cruel world\n");
 }
 ```
 
-As we can see we use the `printk` function to print the `hello,  world` message. The argument `KERN_ALERT` is used to inform how important the message to be printed is. The table bellow list alls values:
+As we can see we use the `printk` function to print the `hello,  world` message. The argument `KERN_ALERT` is used to inform how important the message to be printed is. The table bellow list all values:
 
 | Name         |   Value  |   Description                     |
 |:------------:|:--------:|:---------------------------------:|
@@ -41,7 +41,7 @@ As we can see we use the `printk` function to print the `hello,  world` message.
 
 
 
-The `printk` funcion can be found in the file `include/linux/printk.h` and `kernel/printk.c`. 
+The `printk` funcion can be found in the file `include/linux/printk.h` and `kernel/printk.c`. In fact the kernel developers use macros as wrappers for `printk`, according to the message severity, e.g. `pr_debug`, `pr_info`, `pr_notice` and so on.
 
 And in order to tell the Kernel the device driver's entry and exit point, we use the following macros:
 
