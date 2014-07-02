@@ -109,10 +109,10 @@ int alloc_chrdev_region(dev_t *dev, unsigned int firstminor, unsigned int count,
 |    int       |  return   | returns 0 on success, negative error code on failure |
 
 
-`kmalloc`: allocate memory in kernel-space, normally used when the amount of memory is smaller than a page size.
+`kmalloc`: allocate memory in kernel-space, normally used when the amount of memory is smaller than a page size, and then set it to zero.
 
 ```c
-void * kmalloc(size_t size, gfp_t flags);
+void * kzalloc(size_t size, gfp_t flags);
 ```
 
 | Parameters |   type    | Description  |
