@@ -20,6 +20,8 @@
 
 [Free Eelctrons Linux Kernel documentation](http://free-electrons.com/docs/)
 
+[(Video)Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
+
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
 
@@ -40,6 +42,7 @@
 [Driver porting: Devices and attributes](https://lwn.net/Articles/31220/)
 
 [Linux Input Core - past, present and future](http://www.free-it.org/archiv/LT_History/2003/talks/096/paper.pdf)
+
 
 ### Udev
 
