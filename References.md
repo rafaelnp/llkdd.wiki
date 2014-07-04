@@ -26,7 +26,35 @@
 
 [The Linux Kernel Cross Reference](http://lxr.linux.no/+trees)
 
+[KernelNewbies](http://kernelnewbies.org)
+
+[Linux Kernel in a Nutshell](http://www.kroah.com/lkn/)
+
+[Kernel Boot Command-Line Parameter Reference](http://files.kroah.com/lkn/lkn_pdf/ch09.pdf)
+
+[Anatomy of the Linux kernel](http://www.ibm.com/developerworks/linux/library/l-linux-kernel/)
+
+[Inside the Linux boot process]
+(http://www.ibm.com/developerworks/linux/library/l-linuxboot/index.html)
+
+[Linux Kernel Map](http://www.makelinux.net/kernel_map/)
+
+[(Book)Linux Kernel Networking Implementation and Theory](http://www.apress.com/9781430261964)
+
+[LinuxConf Japan 2013 - Linux-Kernel-Development](http://events.linuxfoundation.org/sites/events/files/lcjpcojp13_gregkh.pdf)
+
+
+[Reducing Memory Access Latency](http://events.linuxfoundation.org/sites/events/files/lcjp13_moriya.pdf)
+
+
 ### Linux Device drivers
+
+[Linux UVC (USB Video Drivers) Drivers](http://www.ideasonboard.org/uvc/)
+
+[Linux Media Infrastructure (Linux TV, Video4L2)](http://linuxtv.org/docs.php)
+
+[The Video4Linux2 API: an introduction](https://lwn.net/Articles/203924/)
+
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
 
 [Writing device drivers in Linux: A brief tutorial](http://www.freesoftwaremagazine.com/articles/drivers_linux)
