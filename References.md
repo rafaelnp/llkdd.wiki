@@ -22,6 +22,8 @@
 
 [(Video)Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
 
+[Free Electrons - Linux Kernel tranning slides](http://free-electrons.com/doc/training/linux-kernel/slides.pdf)
+
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
 
