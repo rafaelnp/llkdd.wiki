@@ -24,6 +24,8 @@
 
 [Free Electrons - Linux Kernel tranning slides](http://free-electrons.com/doc/training/linux-kernel/slides.pdf)
 
+[The Linux Kernel Cross Reference](http://lxr.linux.no/+trees)
+
 ### Linux Device drivers
 [Writing a Linux device driver module for kernels 3.0 or 2.6 with udev](http://pete.akeo.ie/2011/08/writing-linux-device-driver-for-kernels.html)
 
