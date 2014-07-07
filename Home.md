@@ -6,6 +6,10 @@ For further information on Linux device drivers/Kernel programming, Hardware, C,
 
 As the Linux Kernel evolves at a fast pace, some improvements are introduced making previous code obsolete/deprecated. It means, new code should use the new interfaces/methods/APIs. So far these one are listed here, as well as other topics that may be not clear at a first glance.
 
+### 0.0 Kernel version
+
+First of first of all, please use the  Linux Kernel version `3.7.x` or newer. The project code is developed based on the newest possible stable version. If an older version is used, the  code may not compile. E.g.: the driver `kbdlogger` uses the function `input_get_new_minor()`, which was included in the version `3.7.0`.
+
 ### 0.1 Semaphores
 
 They were replaced by the new mutex interface, in order to implement concurrency management, when a process/thread can be put to sleep. See: [Documentation/mutex-design.txt](https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/tree/Documentation/mutex
