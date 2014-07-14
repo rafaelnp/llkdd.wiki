@@ -190,7 +190,8 @@ Right bellow one can find documentation about the device drivers written in this
 #### 1.1 [[helloworld|helloworld]]
 #### 1.2 [[one|one]]
 #### 1.3 [[intn|intn]]
-#### 1.4 [[Keyboard logger|kbdlogger]]
+#### 1.4 [[intn2|intn2]]
+#### 1.5 [[Keyboard logger|kbdlogger]]
 
 
 ### 2 [[Synchronization methods|Synchronization methods]]
