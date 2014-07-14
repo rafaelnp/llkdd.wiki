@@ -6,6 +6,8 @@ The `one` device driver (/dev/one) performs the same job as `/dev/zero`, just wi
 
 This driver implementation is simple, it does not cover concurrent access and other necessary techniques to write a robust/reliable device driver, which also in this case is not necessary.
 
+#### 2.1 Common code 
+
 Right bellow are the necessary header files for the one driver:
 
 ```c
@@ -91,7 +93,7 @@ struct cdev {
 These two structs are not copied here because of their size and complexity. For the current driver purpose, they are used to tell the kernel that a new driver must be registered with the sysfs and to create an entry under the `/dev` directory.
 
 
-#### 2.1 Driver initialization 
+#### 2.2 Driver initialization 
 
 We take now a closer look to the `one_init()`function, and explain what it does in more detail. 
 We start with the `alloc_chrdev_region` function, responsible for allocating dynamically the major and minor device numbers:
@@ -190,7 +192,7 @@ int cdev_add(struct cdev *p, dev_t dev, unsigned count);
 |    int     |   return  | Zero on success, a negative error code is returned on failure |
 
 
-#### 2.2 User-space communication
+#### 2.3 User-space communication
 
 As we don't need to take care further operations (e.g. concurrency) the `open` and `release` functions, so they just return zero to user-space.  They are executed when the user-space invoke the `open`and `close` system calls respectively.
 
