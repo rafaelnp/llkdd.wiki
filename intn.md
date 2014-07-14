@@ -10,29 +10,40 @@ In other words, the user can set a desired value (integer) and more than one use
 
 ### 2 Looking at the code
 
-#### 2.1 Common code
+```c
+struct intn2_dev {
+	struct cdev    intn_cdev;
+	struct class  *intn_class;
+	struct device *intn_device;
+	struct mutex   intn_mutex;
+};
+```
 
+#### 2.1 Common code
 
 The necessary header are the same as in the `intn`driver.
 
 
 #### 2.2 User-space communication
 
-As we don't need to take care further operations (e.g. concurrency) the `open` and `release` functions, so they just return zero to user-space.  They are executed when the user-space invoke the `open`and `close` system calls respectively.
+We take care now the concurrency operations in the `open` and `release` functions, so we must deal with multiple user-space accesses. They are executed when the user-space invoke the `open`and `close` system calls respectively.
+
 
 ```c
-int one_open(struct inode *inode, struct file *filp)
+int intn2_release(struct inode *inode, struct file *filp)
 {
+	mutex_unlock(&intn2->intn2_mutex);
 	return 0;
 }
 
-int one_release(struct inode *inode, struct file *filp)
+int intn2_open(struct inode *inode, struct file *filp)
 {
+	mutex_lock(&intn2->intn2_mutex);
 	return 0;
 }
 ```
 
-`read`: read data from the device.
+`Write`: write data from the device.
 
 ```c
 ssize_t (*read)(struct file *f, char __user *u, size_t size, loff_t *l);
