@@ -150,20 +150,19 @@ class *class_create(struct module *owner, const char *name);
 `device_create`: creates a device and registers it with sysfs.
 
 ```c
-struct device *device_create(struct class *class, struct device *parent, dev_t devt, const char *fmt,...);
 struct device *device_create(struct class *class, struct device *parent, dev_t devt, void *drvdata, const char *fmt, ...);
 ```
-
 
 | Parameters |   type   | Description  |
 |------------|----------|--------------|
 |    *cls    |  in/out  | pointer to the associated class struct in sysfs |
 |  *parent   |  in/out  | pointer to the parent struct device of this new device, if any |
 |    devt    |  in/out  | |
-|  *drvdata  |  input   | |
+|  *drvdata  |  in/out  | |
 |   *fmt     |  input   | string for the device's name |
 |    ...     |  input   |  variable arguments  |
 | struct device * |  return  |  |
+
 
 `cdev_init`: Initialize `cdev`, remembering `fops`, making it ready to add to the system with `cdev_add`. 
 
@@ -173,8 +172,8 @@ void cdev_init(struct cdev *cdev, const struct file_operations *fops);
 
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
-|   *cdev    |  in/out   | pointer to the struct to be initialized |
-|   *fops    |  input    | pointer to the file_operations for this device |
+|   *cdev    |  in/out   |  pointer to the struct to be initialized  |
+|   *fops    |  input    |  pointer to the file_operations for this device  |
 
 
 `cdev_add`: add the device to the system, making it live immediately. A negative error code is returned on failure. 
@@ -227,11 +226,11 @@ The `one_read` implements this operation, returning only a "1" to user-space. In
 unsigned long copy_to_user(void __user *to, const void *from, unsigned long count);
 ```
 
-| Parameters |   type    | Description  |
-|------------|-----------|--------------|
-|    *to     |   output  | pointer to the buffer in user-space |
-|   *from    |   input   | pointer to the buffer holding the data in kernel-space |
-|   count    |   input   | number of bytes to be copied to user-space |
+|   Parameters  |   type    | Description  |
+|---------------|-----------|--------------|
+|     *to       |   output  | pointer to the buffer in user-space |
+|     *from     |   input   | pointer to the buffer holding the data in kernel-space |
+|     count     |   input   | number of bytes to be copied to user-space |
 | unsigned long |  return   | returns zero on success or non-zero to indicate the number of bytes that weren't transferred |
 
 
@@ -271,7 +270,7 @@ void device_destroy(struct class *cls, dev_t devt);
 | Parameters |   type    | Description  |
 |------------|-----------|--------------|
 |    *cls    |   input   | pointer to the associated device class in sysfs |
-|    dev_t   |   input   | device number (major, minor) to be deallocated |
+|    devt    |   input   | device number (major, minor) to be deallocated |
 
 
 `class_destroy`: remove a previously created class from sysfs.
