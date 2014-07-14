@@ -147,7 +147,7 @@ class *class_create(struct module *owner, const char *name);
 | struct class *  |   return  |  pointer to the created class  |
 
 
-`device_create`: creates a device and registers it with sysfs.
+`device_create`: creates a device and registers it with sysfs to the specified class.
 
 ```c
 struct device *device_create(struct class *class, struct device *parent, dev_t devt, void *drvdata, const char *fmt, ...);
@@ -157,11 +157,11 @@ struct device *device_create(struct class *class, struct device *parent, dev_t d
 |------------|----------|--------------|
 |    *cls    |  in/out  | pointer to the associated class struct in sysfs |
 |  *parent   |  in/out  | pointer to the parent struct device of this new device, if any |
-|    devt    |  in/out  | |
-|  *drvdata  |  in/out  | |
+|    devt    |  in/out  | the dev_t for the char device to be added |
+|  *drvdata  |  in/out  | the data to be added to the device for callbacks |
 |   *fmt     |  input   | string for the device's name |
 |    ...     |  input   |  variable arguments  |
-| struct device * |  return  |  |
+| struct device * |  return  | returns struct device pointer on success, or ERR_PTR on error |
 
 
 `cdev_init`: Initialize `cdev`, remembering `fops`, making it ready to add to the system with `cdev_add`. 
