@@ -17,7 +17,7 @@ Right bellow are the necessary header files for the one driver:
 #include <linux/device.h>
 #include <linux/slab.h>
 #include <linux/fs.h>
-#include <asm/uaccess.h>
+#include <linux/uaccess.h>
 ```
 
 The driver name, class and number of it are defined here:
