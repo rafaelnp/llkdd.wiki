@@ -134,28 +134,36 @@ The main flags are listed bellow. For complete infos see [include/linux/gfp.h](h
 |   GFP_NOWAIT | Allocation will not sleep |
 
 
-`class_create`:
+`class_create`: create a struct class structure in the sysfs, that can be found in the `/sys/class`directory.
 
 ```c
-class_create(THIS_MODULE, CLASSNAME);
-class* class_create(struct module *owner, const char *name)
+class *class_create(struct module *owner, const char *name);
 ```
 
-| Parameters |   type    | Description  |
-|------------|-----------|--------------|
+|   Parameters    |   type    | Description  |
+|-----------------|-----------|--------------|
+|     *owner      |   input   |  pointer to the module that is to “own” this struct class  |
+|     *name       |   input   |  pointer to a string for the name of this class  |
+| struct class *  |   return  |  pointer to the created class  |
 
 
-`device_create`: 
+`device_create`: creates a device and registers it with sysfs.
 
 ```c
-device_create(one->one_class, NULL, dev, NULL, DEVNAME);
-struct device *device_create(struct class *cls, struct device *parent, dev_t devt, void *drvdata, const char *fmt, ...);
+struct device *device_create(struct class *class, struct device *parent, dev_t devt, const char *fmt,...);
+struct device *device_create(struct class *class, struct device *parent, dev_t devt, void *drvdata, const char *fmt, ...);
 ```
 
-| Parameters |   type    | Description  |
-|------------|-----------|--------------|
-|    *cls    |   input   | pointer to the associated class struct in sysfs |
 
+| Parameters |   type   | Description  |
+|------------|----------|--------------|
+|    *cls    |  in/out  | pointer to the associated class struct in sysfs |
+|  *parent   |  in/out  | pointer to the parent struct device of this new device, if any |
+|    devt    |  in/out  | |
+|  *drvdata  |  input   | |
+|   *fmt     |  input   | string for the device's name |
+|    ...     |  input   |  variable arguments  |
+| struct device * |  return  |  |
 
 `cdev_init`: Initialize `cdev`, remembering `fops`, making it ready to add to the system with `cdev_add`. 
 
