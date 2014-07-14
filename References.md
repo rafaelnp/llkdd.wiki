@@ -43,8 +43,9 @@
 
 [LinuxConf Japan 2013 - Linux-Kernel-Development](http://events.linuxfoundation.org/sites/events/files/lcjpcojp13_gregkh.pdf)
 
-
 [Reducing Memory Access Latency](http://events.linuxfoundation.org/sites/events/files/lcjp13_moriya.pdf)
+
+[Linux and glibc API changes](http://www.man7.org/tlpi/api_changes/index.html)
 
 
 ### Linux Device drivers
