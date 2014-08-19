@@ -76,6 +76,7 @@
 
 [Linux Input Core - past, present and future](http://www.free-it.org/archiv/LT_History/2003/talks/096/paper.pdf)
 
+[Linux Device Drivers @kernel.org (HTML)](https://www.kernel.org/doc/htmldocs/device-drivers/index.html)
 
 ### Udev
 
