@@ -93,17 +93,19 @@
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
  
-[Git Pro Book (online)](http://git-scm.com/book)
+[Git Pro Book (online book)](http://git-scm.com/book)
 
 [A Hacker’s Guide to Git](http://wildlyinaccurate.com/a-hackers-guide-to-git?utm_source=hackernewsletter&utm_medium=email&utm_term=books)
 
 ### C programming language
 
-[The C programming Language](http://www.amazon.de/Programming-Language-Prentice-Hall-Software/dp/0131103628/ref=pd_sim_eb_7?ie=UTF8&refRID=1TR25QW1RKSVFV83VPAY)
+[The C programming Language (book)](http://www.amazon.de/Programming-Language-Prentice-Hall-Software/dp/0131103628/ref=pd_sim_eb_7?ie=UTF8&refRID=1TR25QW1RKSVFV83VPAY)
 
-[Understanding C pointers](http://shop.oreilly.com/product/0636920028000.do)
+[Understanding C pointers (book)](http://shop.oreilly.com/product/0636920028000.do)
 
-[C Interfaces and Implementations: Techniques for Creating Reusable Software](http://www.amazon.com/Interfaces-Implementations-Techniques-Creating-Reusable/dp/0201498413)
+[Learning C the hard way (online book)](http://c.learncodethehardway.org/)
+
+[C Interfaces and Implementations: Techniques for Creating Reusable Software (book)](http://www.amazon.com/Interfaces-Implementations-Techniques-Creating-Reusable/dp/0201498413)
 
 ### Hardware
 
