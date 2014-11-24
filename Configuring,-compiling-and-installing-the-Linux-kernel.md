@@ -59,8 +59,9 @@ For a initial configuration it is enough, because most almost everything is comp
 ## Compiling
 
 ```sh
-make all
+make all -jX
 ```
+where `X` is the number of cores your processor has multiplied by 2. Using this parameter, the make starts X threads in parallel, thus compiling the Linux kernel faster.
 
 ## Installing
 
@@ -73,6 +74,19 @@ make modules_install
 
 ## Further Steps
 
+Now you have a custom kernel up and running on your computer. One drawback (as you may have noticed), it takes a long to compile everything, because of hundreds of modules and subsystems you may not need.
+
+```sh
+lsmod
+```
+
+```sh
+lsusb
+```
+
+```sh
+lspci
+```
 ## References
 https://raw.githubusercontehttps://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-genericnt.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic
 The links bellow provide additional information  regarding custom kernel config/comipile/install on the mainstream distros.
