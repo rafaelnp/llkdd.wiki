@@ -31,32 +31,44 @@ then download the tags (releases):
 cd linux
 git push --tags origin
 ```
-and checkout the version `v3.16.7`
+and checkout the version `v3.16.4`
 
 ```sh
-git checkout v3.16.7
+git checkout v3.16.4
 ```
 
-The version `v3.17.3` is not used because it brought some issues on some laptops. I myself have an issue with it, and therefore I opened a drm/radeon [bug](https://bugs.freedesktop.org/show_bug.cgi?id=85204) on DRI bugzilla, which I am trying to [bisect](https://www.kernel.org/pub/software/scm/git/docs/git-bisect.html), in order to find the cause.
+The version `v3.17.3` is not used because it brought some issues on some laptops. I myself have an issue with it, and therefore I opened a drm/radeon [bug](https://bugs.freedesktop.org/show_bug.cgi?id=85204) on DRI bugzilla, which I am trying to [bisect](https://www.kernel.org/pub/software/scm/git/docs/git-bisect.html), in order to find the cause. If you search more, more issues related to this version will be found.
 
 
 ## Configuring
 
+Many (or some) distros include their kenrel `.config` file in the kernel. It is to copy this information and generate your first `.config` file, so you don't to start from the scratch. Type the following on the terminal:
+
 ```sh
 zcat /proc/config.gz > .config
 ```
+or if you have and older version:
 
 ```sh
 cat /proc/config > .config
 ```
+
+If you couldn't find the `.config` file, your distribution doesn't include it in the kernel. No problem, you can download one from [here](https://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic). This is a generic one for the version 3.16.4, used on the Arch Linux distro.
+
+For a initial configuration it is enough, because most almost everything is compiled as modules, so it can be used in as many different pcs/laptops as possible.
+
 ## Compiling
 
 ## Installing
 
 ## Testing
 
-## References
+## Further Steps
 
+## References
+https://raw.githubusercontehttps://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-genericnt.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic
+The links bellow provide additional information  regarding custom kernel config/comipile/install on the mainstream distros.
+ 
 Arch Linux:
 [Kernels/Compilation/Traditional](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method)
 [base-devel group](https://www.archlinux.org/groups/x86_64/base-devel/)
