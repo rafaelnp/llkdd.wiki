@@ -2,7 +2,7 @@
 
 This document's goal is to have in the end, an functional Linux kernel X86_64 architecture on laptops/desktops with a general configuration, that can be improved/refined to a particular laptop/desktop manufacturer/model over the time.
 
-It is assumed the necessary development tools (gcc, make, etc..) are already installed. If not, one can take a look at the [references](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method) at the end of this document and find the necessary steps to do it on the mainstream Linux distributions.
+It is assumed the necessary development tools (gcc, make, etc..) are already installed, and that grub2 is used as bootloader. If not, one can take a look at the [references](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method) at the end of this document and find the necessary steps to do it on the mainstream Linux distributions.
 
 ## Download the source code
 
@@ -58,9 +58,18 @@ For a initial configuration it is enough, because most almost everything is comp
 
 ## Compiling
 
+```sh
+make all
+```
+
 ## Installing
 
+```sh
+make modules_install
+```
+
 ## Testing
+
 
 ## Further Steps
 
