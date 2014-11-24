@@ -37,11 +37,11 @@ and checkout the version `v3.16.4`
 git checkout v3.16.4
 ```
 
-The version `v3.17.y` is not used because it brought some issues on some laptops. I myself have an issue with it, and therefore I opened a drm/radeon [bug](https://bugs.freedesktop.org/show_bug.cgi?id=85204) on DRI bugzilla, which I am trying to [bisect](https://www.kernel.org/pub/software/scm/git/docs/git-bisect.html), in order to find the cause. If you search more, other issues related to this version will be found, even in different distros.
+The version `v3.17.y` is not used because it caused some issues on some laptops. I myself have an issue with it, and therefore I opened a drm/radeon [bug](https://bugs.freedesktop.org/show_bug.cgi?id=85204) on DRI bugzilla, which I am trying to [bisect](https://www.kernel.org/pub/software/scm/git/docs/git-bisect.html), in order to find the cause. If you search more, other issues related to this version will be found, even in different distros.
 
 ## Configuring
 
-Many (or some) distros include their kenrel `.config` file in the kernel. It is to copy this information and generate your first `.config` file, so you don't to start from the scratch. Type the following on the terminal:
+Many (or some) distros include their kernel `.config` file in the kernel. It is to copy this information and generate your first `.config` file, so you don't to start from the scratch. Type the following on the terminal:
 
 ```sh
 zcat /proc/config.gz > .config
