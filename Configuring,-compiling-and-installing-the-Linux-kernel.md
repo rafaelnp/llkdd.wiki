@@ -119,6 +119,7 @@ The links bellow provide additional information  regarding custom kernel config/
  
 Arch Linux: [Kernels/Compilation/Traditional](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method)
 [base-devel group](https://www.archlinux.org/groups/x86_64/base-devel/)<br>
+CentOS: [I Need to Build a Custom Kernel](http://wiki.centos.org/HowTos/Custom_Kernel)<br>
 Debian: [Compiling a New Kernel](http://kernel-handbook.alioth.debian.org/)<br>
 Fedora: [Building a custom kernel on fedora](http://broken.build/2012/02/12/custom-kernel-on-fedora/)<br>
 Suse: [Compiling the Linux Kernel, the SUSE way](https://www.suse.com/communities/conversations/compiling-de-linux-kernel-suse-way/)<br>
