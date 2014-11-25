@@ -54,6 +54,13 @@ cat /proc/config > .config
 
 If you couldn't find the `.config` file, your distribution doesn't include it in the kernel. No problem, you can download one from [here](https://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic). This is a generic one for the version 3.16.4, used on the Arch Linux distro.
 
+If it is the more convenient way for you, just download it:
+
+```sh
+wget https://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic
+cp config-x86_64-3.16.4-generic .config
+```
+
 For a initial configuration it is enough, because most almost everything is compiled as modules, so it can be used in as many different pcs/laptops as possible.
 
 As a last step, open the `.config` and search for the `CONFIG_LOCALVERSION` and change it for a name you like, so you can easily identify your custom kernel later. Just as an example, I changed to:
@@ -80,8 +87,14 @@ https://stackoverflow.com/questions/19333918/dont-add-to-linux-kernel-version) f
 sudo make modules_install
 ```
 
-If LVM, encrypted file system, 
+If LVM, encrypted root file system, root file system on a logical partition are not being used, just execute:
 
+```sh
+sudo make install
+```
+It will install the new kernel under `/boot/vmlinuz-3.16.4-custom`.
+
+On the other hand there the option to create a initramfs
 
 The last step is to add the new kernel to the bootloader. Fortunately, the grub2 makes this procedure very simple. Just execute the following command:
 
