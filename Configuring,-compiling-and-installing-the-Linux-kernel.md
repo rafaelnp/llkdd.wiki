@@ -94,7 +94,9 @@ sudo make install
 ```
 It will install the new kernel under `/boot/vmlinuz-3.16.4-custom`.
 
-On the other hand there the option to create a initramfs
+On the other hand there the option to create a initramfs.
+
+It depends on the distro used. The main tools used by different distro are dracut,initramfs-tools, mkinitcpio. Read your distro's documentation for more information.
 
 The last step is to add the new kernel to the bootloader. Fortunately, the grub2 makes this procedure very simple. Just execute the following command:
 
@@ -117,18 +119,44 @@ Now it is time to test your new fresh kernel. Reboot your computer and select yo
 ## Further Steps
 
 Now you have a custom kernel up and running on your computer. One drawback (as you may have noticed), it takes a long to compile everything, because of hundreds of modules and subsystems you may not need.
+Bellow there are some tools that can help to find the used modules.
+
+The lsmod list all the loaded modules, included the ones that don't interact with the hardware directly,
+e.g. usbcore, libata.
 
 ```sh
 lsmod
 ```
 
 ```sh
-lsusb
+lspci -vv | grep driver
+	Kernel driver in use: pcieport
+	Kernel driver in use: mei_me
+	Kernel driver in use: ehci-pci
+	Kernel driver in use: snd_hda_intel
+	Kernel driver in use: pcieport
+	Kernel driver in use: pcieport
+	Kernel driver in use: pcieport
+	Kernel driver in use: ehci-pci
+	Kernel driver in use: lpc_ich
+	Kernel driver in use: ahci
+	Kernel driver in use: intel ips
+	Kernel driver in use: radeon
+	Kernel driver in use: snd_hda_intel
+	Kernel driver in use: ath9k
+	Kernel driver in use: sdhci-pci
+	Kernel driver in use: sky2
 ```
 
 ```sh
-lspci
+lsusb                   
+Bus 002 Device 002: ID 8087:0020 Intel Corp. Integrated Rate Matching Hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 004: ID 0489:e00f Foxconn / Hon Hai Foxconn T77H114 BCM2070 [Single-Chip Bluetooth 2.1 + EDR Adapter]
+Bus 001 Device 002: ID 8087:0020 Intel Corp. Integrated Rate Matching Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
+
 ## References
 
 The links bellow provide additional information  regarding custom kernel config/comipile/install on the mainstream distros.
@@ -143,9 +171,9 @@ Ubuntu: [Kernel/Compile](https://help.ubuntu.com/community/Kernel/Compile)<br>
 
 About initramfs:
 
-[Initramfs](https://en.wikipedia.org/wiki/Initramfs)
-[Dracut](https://dracut.wiki.kernel.org/index.php/Main_Page)
-[Initramfs/HOWTO](http://wiki.gentoo.org/wiki/Initramfs/HOWTO)
-[Mkinitcpio](https://wiki.archlinux.org/index.php/Initramfs)
-[Optimizing Bootup With mkinitcpio](http://blog.falconindy.com/articles/optmizing-bootup-with-mkinitcpio.html)
+[Initramfs](https://en.wikipedia.org/wiki/Initramfs)<br>
+[Dracut](https://dracut.wiki.kernel.org/index.php/Main_Page)<br>
+[Initramfs/HOWTO](http://wiki.gentoo.org/wiki/Initramfs/HOWTO)<br>
+[Mkinitcpio](https://wiki.archlinux.org/index.php/Initramfs)<br>
+[Optimizing Bootup With mkinitcpio](http://blog.falconindy.com/articles/optmizing-bootup-with-mkinitcpio.html)<br>
 
