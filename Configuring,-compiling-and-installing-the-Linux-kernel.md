@@ -114,7 +114,7 @@ lsusb
 lspci
 ```
 ## References
-https://raw.githubusercontehttps://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-genericnt.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic
+
 The links bellow provide additional information  regarding custom kernel config/comipile/install on the mainstream distros.
  
 Arch Linux: [Kernels/Compilation/Traditional](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method)
