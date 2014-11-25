@@ -117,11 +117,9 @@ lspci
 https://raw.githubusercontehttps://raw.githubusercontent.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-genericnt.com/rafaelnp/llkdd/master/config-x86_64-3.16.4-generic
 The links bellow provide additional information  regarding custom kernel config/comipile/install on the mainstream distros.
  
-Arch Linux:
-[Kernels/Compilation/Traditional](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method)
-[base-devel group](https://www.archlinux.org/groups/x86_64/base-devel/)
-<br>
-Debian:<br>
+Arch Linux: [Kernels/Compilation/Traditional](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method)
+[base-devel group](https://www.archlinux.org/groups/x86_64/base-devel/)<br>
+Debian: [Compiling a New Kernel](http://kernel-handbook.alioth.debian.org/)<br>
 Fedora: [Building a custom kernel on fedora](http://broken.build/2012/02/12/custom-kernel-on-fedora/)<br>
-Suse:<br>
-Ubuntu:<br>
+Suse: [Compiling the Linux Kernel, the SUSE way](https://www.suse.com/communities/conversations/compiling-de-linux-kernel-suse-way/)<br>
+Ubuntu: [Kernel/Compile](https://help.ubuntu.com/community/Kernel/Compile)<br>
