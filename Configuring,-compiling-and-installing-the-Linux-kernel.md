@@ -56,12 +56,23 @@ If you couldn't find the `.config` file, your distribution doesn't include it in
 
 For a initial configuration it is enough, because most almost everything is compiled as modules, so it can be used in as many different pcs/laptops as possible.
 
+As a last step, open the `.config` and search for the `CONFIG_LOCALVERSION` and change it for a name you like, so you can easily identify your custom kernel later. Just as an example, I changed to:
+
+```sh
+CONFIG_LOCALVERSION="-custom"
+```
+
+So your custom kernel version will be: `3.16.4-custom`.
+
 ## Compiling
 
 ```sh
-make all -jX
+make LOCALVERSION= all -jX
 ```
 where `X` is the number of cores your processor has multiplied by 2. Using this parameter, the make starts X threads in parallel, thus compiling the Linux kernel faster.
+
+The `LOCALVERSION=` avoids the build system to append a `+` on the kernel version. Take a look at [this](
+https://stackoverflow.com/questions/19333918/dont-add-to-linux-kernel-version) for more information.
 
 ## Installing
 
@@ -69,8 +80,23 @@ where `X` is the number of cores your processor has multiplied by 2. Using this 
 make modules_install
 ```
 
+The last step is to add the new kernel to the bootloader. Fortunately, the grub2 makes this procedure very simple. Just execute the following command:
+
+```sh
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+```
+or 
+
+```sh
+grub2-mkconfig -o /boot/grub2/grub.cfg
+```
+
+depending on the distro used, it may have other name. If the last two commands doesn't work, look your distro's documentation.
+
+
 ## Testing
 
+Now it is time to test your new fresh kernel. Reboot your computer and select your new kernel on the grub2 menu.
 
 ## Further Steps
 
@@ -96,6 +122,6 @@ Arch Linux:
 [base-devel group](https://www.archlinux.org/groups/x86_64/base-devel/)
 <br>
 Debian:<br>
-Fedora:<br>
+Fedora: [Building a custom kernel on fedora](http://broken.build/2012/02/12/custom-kernel-on-fedora/)<br>
 Suse:<br>
 Ubuntu:<br>
