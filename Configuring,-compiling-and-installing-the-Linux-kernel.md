@@ -91,7 +91,7 @@ or
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
-depending on the distro used, it may have other name. If the last two commands doesn't work, look your distro's documentation.
+depending on the distro used, the grub and its config file may have other name. If the last two commands don't work, look your distro's documentation.
 
 
 ## Testing
