@@ -29,7 +29,7 @@ then download the tags (releases):
 
 ```sh
 cd linux
-git push --tags origin
+git pull --tags origin
 ```
 and checkout the version `v3.16.4`
 
