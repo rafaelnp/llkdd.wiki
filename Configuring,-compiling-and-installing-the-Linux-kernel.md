@@ -140,3 +140,12 @@ Debian: [Compiling a New Kernel](http://kernel-handbook.alioth.debian.org/)<br>
 Fedora: [Building a custom kernel on fedora](http://broken.build/2012/02/12/custom-kernel-on-fedora/)<br>
 Suse: [Compiling the Linux Kernel, the SUSE way](https://www.suse.com/communities/conversations/compiling-de-linux-kernel-suse-way/)<br>
 Ubuntu: [Kernel/Compile](https://help.ubuntu.com/community/Kernel/Compile)<br>
+
+About initramfs:
+
+[Initramfs](https://en.wikipedia.org/wiki/Initramfs)
+[Dracut](https://dracut.wiki.kernel.org/index.php/Main_Page)
+[Initramfs/HOWTO](http://wiki.gentoo.org/wiki/Initramfs/HOWTO)
+[Mkinitcpio](https://wiki.archlinux.org/index.php/Initramfs)
+[Optimizing Bootup With mkinitcpio](http://blog.falconindy.com/articles/optmizing-bootup-with-mkinitcpio.html)
+
