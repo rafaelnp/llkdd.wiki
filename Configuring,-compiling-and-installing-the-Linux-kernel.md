@@ -77,8 +77,11 @@ https://stackoverflow.com/questions/19333918/dont-add-to-linux-kernel-version) f
 ## Installing
 
 ```sh
-make modules_install
+sudo make modules_install
 ```
+
+If LVM, encrypted file system, 
+
 
 The last step is to add the new kernel to the bootloader. Fortunately, the grub2 makes this procedure very simple. Just execute the following command:
 
