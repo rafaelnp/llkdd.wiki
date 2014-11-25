@@ -83,18 +83,26 @@ https://stackoverflow.com/questions/19333918/dont-add-to-linux-kernel-version) f
 
 ## Installing
 
+When the compilation process is finished, it is time to install the modules (device drivers) on the system:
 ```sh
 sudo make modules_install
 ```
+The files are copied to `/lib/modules/3.16.4-custom`.
 
-If LVM, encrypted root file system, root file system on a logical partition are not being used, just execute:
+The next command does the safe for the kernel:
 
 ```sh
 sudo make install
 ```
 It will install the new kernel under `/boot/vmlinuz-3.16.4-custom`.
 
+### Optional: initramfs
 On the other hand there the option to create a initramfs.
+
+* LVM
+* encrypted root file system
+* root file system on a logical partition
+* network boot
 
 It depends on the distro used. The main tools used by different distro are dracut,initramfs-tools, mkinitcpio. Read your distro's documentation for more information.
 
