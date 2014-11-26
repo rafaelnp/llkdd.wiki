@@ -1,8 +1,8 @@
 # Configuring, compiling and installing the Linux kernel
 
-This document's goal is to have in the end, an functional Linux kernel X86_64 architecture on laptops/desktops with a general configuration, that can be improved/refined to a particular laptop/desktop manufacturer/model over the time.
+This document's goal is to have in the end, an functional Linux kernel for the X86_64 architecture on laptops/desktops with a general configuration, that can be improved/refined to a particular manufacturer/model over the time.
 
-It is assumed the necessary development tools (gcc, make, etc..) are already installed, and that grub2 is used as bootloader. If not, one can take a look at the [references](https://wiki.archlinux.org/index.php/Kernel_Compilation/Alternative_Manual_Method) at the end of this document and find the necessary steps to do it on the mainstream Linux distributions.
+It is assumed the necessary development tools (gcc, make, etc..) are already installed, and that grub2 is used as bootloader. If not, one can take a look at the [references](https://github.com/rafaelnp/llkdd/wiki/Configuring,-compiling-and-installing-the-Linux-kernel#references) at the end of this document and find the necessary steps to do it on the mainstream Linux distributions.
 
 ## Download the source code
 
@@ -15,8 +15,9 @@ git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 ```
 
 or if you are behind a proxy/firewall:
+
 ```sh
-https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git
+git clone https://git.kernel.org/cgit/linux/kernel/git/stable/linux-stable.git
 ```
 
 create this symbolic link:
@@ -76,7 +77,7 @@ So your custom kernel version will be: `3.16.4-custom`.
 ```sh
 make LOCALVERSION= all -jX
 ```
-where `X` is the number of cores your processor has multiplied by 2. Using this parameter, the make starts X threads in parallel, thus compiling the Linux kernel faster.
+where `X` is the number of cores your processor has plus 1. Using this parameter, the make starts X threads in parallel, thus compiling the Linux kernel faster.
 
 The `LOCALVERSION=` avoids the build system to append a `+` on the kernel version. Take a look at [this](
 https://stackoverflow.com/questions/19333918/dont-add-to-linux-kernel-version) for more information.
@@ -97,18 +98,19 @@ sudo make install
 It will install the new kernel under `/boot/vmlinuz-3.16.4-custom`.
 
 ### Optional: initramfs
-TODO: initramfs description
-On the other hand there the option to create a initramfs.
+
+The initramfs is a in low footprint memory file system, that supports the kernel providing the necessary drivers/infrastructure to mount the root filesystem. It's been proven useful when the system must boot in one of the following situations:
 
 * LVM
 * encrypted root file system
+* RAID
 * root file system on a logical partition
 * network boot
 * network mounted root file system 
 
-It depends on the distro used. The main tools used by different distro are dracut,initramfs-tools, mkinitcpio. Read your distro's documentation for more information.
+How to create one, depends on the distro used. The main tools currently used by different distros are dracut,initramfs-tools, mkinitcpio. Read your distro's documentation for more information. There are some [references](https://github.com/rafaelnp/llkdd/wiki/Configuring,-compiling-and-installing-the-Linux-kernel#references) in the end of this document as well.
 
-The last step is to add the new kernel to the bootloader. Fortunately, the grub2 makes this procedure very simple. Just execute the following command:
+The last step is to add the new kernel to the bootloader. Fortunately, the grub2 bootloader makes this procedure very simple. Just execute the following command:
 
 ```sh
 sudo grub-mkconfig -o /boot/grub/grub.cfg
@@ -124,7 +126,7 @@ depending on the distro used, the grub and its config file may have other name. 
 
 ## Testing
 
-Now it is time to test your new fresh kernel. Reboot your computer and select your new kernel on the grub2 menu.
+Now it is time to test your new fresh kernel. Reboot your computer and select your new kernel on the grub2 menu. It should work with no issue, since a generic and comprehensive `.config` was used for configuring the custom kernel.
 
 ## Further Steps
 
@@ -138,6 +140,7 @@ e.g. usbcore, libata.
 lsmod
 ```
 
+or running `lspci`:
 ```sh
 lspci -vv | grep driver
 	Kernel driver in use: pcieport
@@ -158,6 +161,8 @@ lspci -vv | grep driver
 	Kernel driver in use: sky2
 ```
 
+and `lsusb` lists the connected usb devices:
+
 ```sh
 lsusb                   
 Bus 002 Device 002: ID 8087:0020 Intel Corp. Integrated Rate Matching Hub
@@ -166,6 +171,8 @@ Bus 001 Device 004: ID 0489:e00f Foxconn / Hon Hai Foxconn T77H114 BCM2070 [Sing
 Bus 001 Device 002: ID 8087:0020 Intel Corp. Integrated Rate Matching Hub
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
+
+Other ways to trim the kernel is, e.g. disable pcmcia if one desktop is used, or disable RAID and its drivers, if your computer doesn't have a RAID. There are some obvious examples as quoted, by in general there is no common "recipe" for this.
 
 ## References
 
