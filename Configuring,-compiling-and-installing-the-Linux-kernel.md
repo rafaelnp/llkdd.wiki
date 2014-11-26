@@ -97,12 +97,14 @@ sudo make install
 It will install the new kernel under `/boot/vmlinuz-3.16.4-custom`.
 
 ### Optional: initramfs
+TODO: initramfs description
 On the other hand there the option to create a initramfs.
 
 * LVM
 * encrypted root file system
 * root file system on a logical partition
 * network boot
+* network mounted root file system 
 
 It depends on the distro used. The main tools used by different distro are dracut,initramfs-tools, mkinitcpio. Read your distro's documentation for more information.
 
