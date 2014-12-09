@@ -50,7 +50,9 @@
 ### Linux Kernel Books
 
 [Linux Kernel Development](http://www.amazon.com/Linux-Kernel-Development-3rd-Edition/dp/0672329468)
+
 [Essential Linux Device Drivers](http://elinuxdd.com/)
+
 [Linux Device Drivers](https://lwn.net/Kernel/LDD3/)
 
 ### Linux Device drivers
