@@ -55,6 +55,8 @@
 
 [Linux Device Drivers](https://lwn.net/Kernel/LDD3/)
 
+[Linux Kernel Networking - Implementation and theory](http://ramirose.wix.com/ramirosen)
+
 ### Linux Device drivers
 
 [Linux UVC (USB Video Drivers) Drivers](http://www.ideasonboard.org/uvc/)
