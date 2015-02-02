@@ -4,8 +4,6 @@
 
 [LinuxTV](http://linuxtv.org): media driver Linux Kernel Subsystems, which consists of devices for webcams, analog TV, digital TV and remote controllers
 
-[Write and Submit your first Linux kernel Patch](https://www.youtube.com/watch?v=LLBrBBImJt4)
-
 [Linux Magazine Sreekrishnan Venkateswaran Archive](http://www.linux-mag.com/author/83/)
 
 [The Linux Kernel API](https://www.kernel.org/doc/htmldocs/kernel-api/index.html)
@@ -28,8 +26,6 @@
 
 [KernelNewbies](http://kernelnewbies.org)
 
-[Linux Kernel in a Nutshell](http://www.kroah.com/lkn/)
-
 [Kernel Boot Command-Line Parameter Reference](http://files.kroah.com/lkn/lkn_pdf/ch09.pdf)
 
 [Anatomy of the Linux kernel](http://www.ibm.com/developerworks/linux/library/l-linux-kernel/)
@@ -47,7 +43,17 @@
 
 [Linux and glibc API changes](http://www.man7.org/tlpi/api_changes/index.html)
 
+### Linux Kernel HOWTOs
+
+[Kernelnewbies: First patch](http://kernelnewbies.org/FirstKernelPatch)
+
+[Introduction to Linux Kernel programming](http://crashcourse.ca/introduction-linux-kernel-programming-2nd-edition/introduction-linux-kernel-programming-2nd-edition)
+
+[Write and Submit your first Linux kernel Patch(video)](https://www.youtube.com/watch?v=LLBrBBImJt4)
+
 ### Linux Kernel Books
+
+[Linux Kernel in a Nutshell](http://www.kroah.com/lkn/)
 
 [Linux Kernel Development](http://www.amazon.com/Linux-Kernel-Development-3rd-Edition/dp/0672329468)
 
