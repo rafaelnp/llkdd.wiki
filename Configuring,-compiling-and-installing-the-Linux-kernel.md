@@ -64,6 +64,8 @@ cp config-x86_64-3.16.4-generic .config
 
 For a initial configuration it is enough, because most almost everything is compiled as modules, so it can be used in as many different pcs/laptops as possible.
 
+**TODO: add make localmodconfig infos**
+
 As a last step, open the `.config` and search for the `CONFIG_LOCALVERSION` and change it for a name you like, so you can easily identify your custom kernel later. Just as an example, I changed to:
 
 ```sh
@@ -77,7 +79,7 @@ So your custom kernel version will be: `3.16.4-custom`.
 ```sh
 make LOCALVERSION= all -jX
 ```
-where `X` is the number of cores your processor has plus 1. Using this parameter, the make starts X threads in parallel, thus compiling the Linux kernel faster.
+where `X` is the number of processor core times 2. Using this parameter, the make starts X threads in parallel, thus compiling the Linux kernel faster.
 
 The `LOCALVERSION=` avoids the build system to append a `+` on the kernel version. Take a look at [this](
 https://stackoverflow.com/questions/19333918/dont-add-to-linux-kernel-version) for more information.
