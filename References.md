@@ -122,6 +122,15 @@
 
 [C Interfaces and Implementations: Techniques for Creating Reusable Software (book)](http://www.amazon.com/Interfaces-Implementations-Techniques-Creating-Reusable/dp/0201498413)
 
+[C/C++ Compiler explorer](http://gcc.godbolt.org/) - Interactive C/C++ Compiler
+
+
 ### Hardware
 
 [USB Standard documents](http://www.usb.org/developers/docs/)
+
+[I²S Standard](https://web.archive.org/web/20060702004954/http://www.semiconductors.philips.com/acrobat_download/various/I2SBUS.pdf)
+
+[I²C Standard](http://www.nxp.com/documents/user_manual/UM10204.pdf)
+
+[I²C Bus Specification](http://i2c.info/i2c-bus-specification)
