@@ -1,6 +1,6 @@
 ### 1 What is it for ?
 
-This driver is an further development from the `one` driver. It implements additionally 3 features:
+This driver is a further development from the `one` driver. It implements additionally 2 features:
 
 * store (write) data (integer) provided from user space 
 * implements basic concurrency
@@ -9,6 +9,8 @@ In other words, the user can set a desired value (integer) and more than one use
 
 
 ### 2 Looking at the code
+
+A `struct` was created to gather all the related data structures:
 
 ```c
 struct intn2_dev {
@@ -55,7 +57,7 @@ ssize_t (*read)(struct file *f, char __user *u, size_t size, loff_t *l);
 |     *u     |   input   | pointer to the buffer that stores data to be read from the device |
 |    size    |   input   | number of bytes to be read |
 |     *l     |   input   | pointer to the current reading position/offset |
-|   ssize_t  |  return   | a nonnegative return value represents the number of bytes successfully read, on failure a negative error code |
+|   ssize_t  |  return   | a non-negative return value represents the number of bytes successfully read, on failure a negative error code |
 
 The `one_read` implements this operation, returning only a "1" to user-space. In order to do so, the `copy_to_user`function is used. If an error occurs, an `-EFAULT` is returned to user space.
 
@@ -73,7 +75,7 @@ unsigned long copy_from_user(void __user *to, const void *from, unsigned long co
 
 ### 3 Executing the code
 
-Run make to compile it. Run sudo make ins or sudo insmod one.ko to insert the driver in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following line:
+Run make to compile it. Run `sudo make ins` or `sudo insmod one.ko` to insert the driver in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following line:
 
 ```sh
 Jun 16 21:09:19 localhost kernel: [41443.956311] one<Major, Minor>: <248, 0>
