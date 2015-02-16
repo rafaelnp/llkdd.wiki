@@ -75,8 +75,39 @@ unsigned long copy_from_user(void __user *to, const void *from, unsigned long co
 
 ### 3 Executing the code
 
-Run make to compile it. Run `sudo make ins` or `sudo insmod one.ko` to insert the driver in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following line:
+Run `make` and `make test` to compile the driver and the user space test program. Run `sudo make ins` or `sudo insmod one.ko` to insert the driver in the Linux Kernel memory space. Then take a look at the kernel log and you should see the following line:
 
 ```sh
-Jun 16 21:09:19 localhost kernel: [41443.956311] one<Major, Minor>: <248, 0>
+Jun 16 21:09:19 localhost kernel: [41443.956311] intn<Major, Minor>: <248, 0>
+```
+and also run `lsmod` and the output should be like this:
+
+```sh
+% lsmod | grep intn
+intn                    14724  0
+```
+
+To read from `/dev/intn` execute:
+
+```sh
+dd if=/dev/intn of=intn.txt bs=1 count=10
+```
+
+Open the `intn.txt` file in an editor capable of show the hexadecimal representation and this should be ten 1's:
+
+```
+01 01 01 01 01 01 01 01 01 01
+``` 
+The same result as the `one` driver. As we can run our test program:
+
+```sh
+./test_intn
+```
+
+TODO: finish this section
+
+In the end remove the driver from the kernel using:
+
+```sh
+sudo rmmod intn.ko
 ```
