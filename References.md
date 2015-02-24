@@ -62,7 +62,6 @@
 [Linux Device Drivers](https://lwn.net/Kernel/LDD3/)
 
 [Linux Kernel Networking - Implementation and theory](http://ramirose.wix.com/ramirosen)
-[Submitting patches](https://www.kernel.org/doc/Documentation/SubmittingPatches)
 
 ### Linux Device drivers
 
@@ -97,6 +96,10 @@
 ### Linux Kernel: Creating and submitting patches
 
 [Submitting trivial Linux kernel patches](https://shkspr.mobi/blog/2014/04/submitting-trivial-linux-kernel-patches/)
+
+[Submitting patches](https://www.kernel.org/doc/Documentation/SubmittingPatches)
+
+[First kernel patch](http://kernelnewbies.org/FirstKernelPatch)
 
 ### Udev
 
