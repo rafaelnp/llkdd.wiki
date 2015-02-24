@@ -93,6 +93,10 @@
 
 [Linux Device Drivers @kernel.org (HTML)](https://www.kernel.org/doc/htmldocs/device-drivers/index.html)
 
+### Linux Kernel: Creating and submitting patches
+
+[Submitting trivial Linux kernel patches](https://shkspr.mobi/blog/2014/04/submitting-trivial-linux-kernel-patches/)
+
 ### Udev
 
 [udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
