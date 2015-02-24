@@ -1,3 +1,12 @@
+### Linux Kernel source code
+
+Mainline:  git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+
+Linux-next:   git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+
+Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+
+
 ### Linux Kernel
 
 [Kernel Newbies](http://kernelnewbies.org/):Documentation for beginners, a good starting point.
