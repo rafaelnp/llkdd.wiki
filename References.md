@@ -62,6 +62,7 @@
 [Linux Device Drivers](https://lwn.net/Kernel/LDD3/)
 
 [Linux Kernel Networking - Implementation and theory](http://ramirose.wix.com/ramirosen)
+[Submitting patches](https://www.kernel.org/doc/Documentation/SubmittingPatches)
 
 ### Linux Device drivers
 
