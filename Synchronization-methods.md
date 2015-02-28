@@ -33,4 +33,8 @@ Theses methos are define in `include/asm-generic/atomic.h` for 32 bit integers. 
 
 ### 3 Semaphores
 
+Semaphores should be avoided in new code, instead use mutexes.
+
 ### 4 Spin Locks
+
+### 5 RCU (Read-Copy Update)
