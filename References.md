@@ -74,6 +74,8 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 ### Linux Device drivers
 
+[LKDDb: Linux Kernel Driver DataBase](https://cateee.net/lkddb/)
+
 [Linux UVC (USB Video Drivers) Drivers](http://www.ideasonboard.org/uvc/)
 
 [Linux Media Infrastructure (Linux TV, Video4L2)](http://linuxtv.org/docs.php)
