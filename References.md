@@ -44,6 +44,8 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [Linux Kernel Map](http://www.makelinux.net/kernel_map/)
 
+[Linux Kernel Parameters](https://www.kernel.org/doc/Documentation/kernel-parameters.txt)
+
 [(Book)Linux Kernel Networking Implementation and Theory](http://www.apress.com/9781430261964)
 
 [LinuxConf Japan 2013 - Linux-Kernel-Development](http://events.linuxfoundation.org/sites/events/files/lcjpcojp13_gregkh.pdf)
