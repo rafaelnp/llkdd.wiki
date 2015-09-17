@@ -1,4 +1,4 @@
-### Linux Kernel source code
+## Linux Kernel source code
 
 Mainline:  git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
@@ -7,7 +7,7 @@ Linux-next:   git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
 Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 
-### Linux Kernel
+## Linux Kernel
 
 [Kernel Newbies](http://kernelnewbies.org/):Documentation for beginners, a good starting point.
 
@@ -62,7 +62,7 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [Write and Submit your first Linux kernel Patch(video)](https://www.youtube.com/watch?v=LLBrBBImJt4)
 
-### Linux Kernel Books
+## Linux Kernel Books
 
 [Linux Kernel in a Nutshell](http://www.kroah.com/lkn/)
 
@@ -74,7 +74,7 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [Linux Kernel Networking - Implementation and theory](http://ramirose.wix.com/ramirosen)
 
-### Linux Device drivers
+## Linux Device drivers
 
 [LKDDb: Linux Kernel Driver DataBase](https://cateee.net/lkddb/)
 
@@ -106,7 +106,7 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [Linux Device Drivers @kernel.org (HTML)](https://www.kernel.org/doc/htmldocs/device-drivers/index.html)
 
-### Linux Kernel: Creating and submitting patches
+## Linux Kernel: Creating and submitting patches
 
 [Submitting trivial Linux kernel patches](https://shkspr.mobi/blog/2014/04/submitting-trivial-linux-kernel-patches/)
 
@@ -114,7 +114,7 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [First kernel patch](http://kernelnewbies.org/FirstKernelPatch)
 
-### Udev
+## Udev
 
 [udev manual](https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev/udev.html)
 
@@ -125,7 +125,7 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 [Writing udev rules](http://reactivated.net/writing_udev_rules.html)
 
 
-### Git
+## Git
 
 [Git 2.0 push default changes](http://blog.nicoschuele.com/posts/git-2-0-changes-push-default-to-simple)
  
@@ -133,7 +133,9 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [A Hacker’s Guide to Git](http://wildlyinaccurate.com/a-hackers-guide-to-git?utm_source=hackernewsletter&utm_medium=email&utm_term=books)
 
-### C programming language
+
+## C programming language
+
 
 [The C programming Language (book)](http://www.amazon.de/Programming-Language-Prentice-Hall-Software/dp/0131103628/ref=pd_sim_eb_7?ie=UTF8&refRID=1TR25QW1RKSVFV83VPAY)
 
@@ -145,16 +147,33 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [C/C++ Compiler explorer](http://gcc.godbolt.org/) - Interactive C/C++ Compiler
 
-### ARM
+## ARM
+
 
 [Introduction to ARM](http://www.davespace.co.uk/arm/introduction-to-arm/)
 
 
-### Hardware
+## Hardware
+
+### USB
 
 [USB Standard documents](http://www.usb.org/developers/docs/)
 
+[USB Made Simple](http://www.usbmadesimple.co.uk/index.html)
+
+[USB in a Nutshell](http://www.beyondlogic.org/usbnutshell/usb1.shtml)
+
+[ARM Keil USB Component Documentation](http://www.keil.com/pack/doc/mw/USB/html/index.html)
+
+[OS Dev.org: Universal Serial Bus](http://wiki.osdev.org/Universal_Serial_Bus)
+
+[USB Class Codes](http://www.usb.org/developers/defined_class/)
+
+### I²S
+
 [I²S Standard](https://web.archive.org/web/20060702004954/http://www.semiconductors.philips.com/acrobat_download/various/I2SBUS.pdf)
+
+### I²C
 
 [I²C Standard](http://www.nxp.com/documents/user_manual/UM10204.pdf)
 
