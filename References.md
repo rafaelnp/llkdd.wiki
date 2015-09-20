@@ -133,6 +133,8 @@ Stable: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 
 [A Hacker’s Guide to Git](http://wildlyinaccurate.com/a-hackers-guide-to-git?utm_source=hackernewsletter&utm_medium=email&utm_term=books)
 
+[Atalassian's Git Tutorials](https://www.atlassian.com/git/tutorials/setting-up-a-repository)
+
 
 ## C programming language
 
